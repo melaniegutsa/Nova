@@ -264,6 +264,9 @@ body[data-skin=nocturne]{--fxRing:#F4F0FA;--fxA:#F4F0FA;--fxB:#B9B2CC;--spin:-50
 /* win celebration: round sparks instead of four-point stars */
 .ss::after{clip-path:none;border-radius:50%;width:calc(12px * var(--s,1));height:calc(12px * var(--s,1));background:radial-gradient(circle,#fff9e0 0 35%,#f7c948 70%,#f7c94800)}
 .pf{clip-path:none;border-radius:50%;width:calc(8px * var(--s,1));height:calc(8px * var(--s,1));background:radial-gradient(circle,#fff6d8 0 30%,#f7c948 65%,#f7c94800)}
+
+/* a drag across the board paints crosses, so the page must not scroll under the finger */
+.board,.board .cell{touch-action:none!important}
 </style>
 </head>
 <body data-skin="wisteria">
@@ -276,7 +279,7 @@ body[data-skin=nocturne]{--fxRing:#F4F0FA;--fxA:#F4F0FA;--fxB:#B9B2CC;--spin:-50
   <div class="sub"><span id="tierLbl">Level 1</span><span class="lives" id="lives" role="img" aria-label="Tries left"></span></div>
   <div class="board" id="board" role="grid" aria-label="Puzzle board"></div>
   <div class="controls">
-    <div class="tips" id="tips"><p class="how">Tap for <b>✕</b>. Press and hold to place your mark. Right ones lock in. Hints cost oxygen or a life. Undo costs a life.</p><button class="tipx" id="tipsBtn" aria-label="Hide tips">Hide</button></div>
+    <div class="tips" id="tips"><p class="how">Tap for <b>✕</b>, or drag across squares to cross out lots. Press and hold to place your mark. Hints cost oxygen or a life. Undo costs a life.</p><button class="tipx" id="tipsBtn" aria-label="Hide tips">Hide</button></div>
     <div class="tools" id="tools">
       <button class="tool" id="undoBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>Undo</button>
       <button class="tool" id="autoBtn" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/><circle cx="12" cy="12" r="10"/></svg>Auto ✕</button>
@@ -321,7 +324,7 @@ body[data-skin=nocturne]{--fxRing:#F4F0FA;--fxA:#F4F0FA;--fxB:#B9B2CC;--spin:-50
     <div class="syms" id="introSyms" role="radiogroup" aria-label="Pick your mark"></div>
     <h3>How to play</h3>
     <div class="rulesV" id="rulesV" aria-label="How to play"></div>
-    <p style="margin-top:10px;font-size:14px">Tap a cell to cross it out. Press and hold to place your mark, and watch it fill in. Correct ones lock in. A wrong one turns into an orange ✕ and costs a chance. You get three per board.</p>
+    <p style="margin-top:10px;font-size:14px">Tap a cell to cross it out, or drag your finger across squares to cross out lots at once. Press and hold to place your mark, and watch it fill in. Correct ones stay. A wrong one turns into an orange ✕ and costs a chance. You get three per board.</p>
     <div class="btns"><button class="btn ghost" id="introSettings">Pick my level</button><button class="btn" id="introPlay">Play</button></div>
   </div>
 </div>
@@ -558,14 +561,14 @@ function setMark(i,v){ // v: 0 empty, 1 cross, 2 symbol
   S.m[i]=v;S.a[i]=0;
   if(v===2&&!isRight(i)){S.m[i]=3;S.lives--;render();implode(i);try{navigator.vibrate&&navigator.vibrate([10,40,10])}catch(e){}
     if(S.lives<=0)setTimeout(lose,900);else toast(S.lives===1?'Not quite. Last try!':'Not quite. '+S.lives+' tries left',1600)}
-  else if(v===2){if(autoOn())autoX(i,true);render();flash(i,'pop',280);burst(i);toast('Locked in',900)}
+  else if(v===2){if(autoOn())autoX(i,true);render();flash(i,'pop',280);burst(i)}
   else render();
   after();
 }
 function tap(i){
   if(!S||S.done)return;sel=i;
   const v=S.m[i];
-  if(v===2){toast('That one is right and locked in',1200);render();return}
+  if(v===2){render();flash(i,'pop',280);return}
   if(v===3){setMark(i,0);return}
   // two quick taps used to place a mark; now they just toggle the ✕, so nudge people towards holding
   const now=Date.now(),quick=lastTap.i===i&&now-lastTap.t<350;lastTap={i,t:now};
@@ -599,7 +602,7 @@ function implode(i){ // the reverse of burst(): pulled in, faded out, square dim
 }
 function place(i){ // a finished hold (or keyboard / long-press from a screen reader) places the mark
   if(!S||S.done)return;sel=i;const v=S.m[i];
-  if(v===2){toast('That one is right and locked in',1200);render();return}
+  if(v===2){render();return}
   if(v===3){render();return}
   lastTap={i:-1,t:0};try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}
   setMark(i,2);
@@ -818,7 +821,17 @@ board.addEventListener('pointerdown',e=>{
   hold={i,c,id:e.pointerId,x:e.clientX,y:e.clientY,done:false,t:0};
   if(v===0||v===1){c.classList.add('holding');hold.t=setTimeout(()=>{if(!hold||hold.i!==i)return;hold.done=true;c.classList.remove('holding');place(i)},HOLD_MS)}
 });
-board.addEventListener('pointermove',e=>{if(hold&&e.pointerId===hold.id&&Math.hypot(e.clientX-hold.x,e.clientY-hold.y)>12){hold.moved=true;endHold()}});
+let paint=null;
+const paintAt=(x,y)=>{const el=document.elementFromPoint(x,y),c=el&&el.closest&&el.closest('.cell');if(!c||!board.contains(c))return;
+  const i=+c.dataset.i;if(paint.seen.has(i))return;paint.seen.add(i);const v=S.m[i];
+  if((v===0&&paint.to===1)||(v===1&&paint.to===0)){S.m[i]=paint.to;S.a[i]=0;paint.n++;render()}};
+board.addEventListener('pointermove',e=>{
+  if(paint&&e.pointerId===paint.id){e.preventDefault();paintAt(e.clientX,e.clientY);return}
+  if(hold&&e.pointerId===hold.id&&Math.hypot(e.clientX-hold.x,e.clientY-hold.y)>12){const h=hold;h.moved=true;endHold();
+    const v=S.m[h.i];if(!h.done&&(v===0||v===1)){snap();paint={id:e.pointerId,to:v===1?0:1,seen:new Set(),n:0};paintAt(h.x,h.y);paintAt(e.clientX,e.clientY)}}});
+const endPaint=()=>{if(!paint)return;const p=paint;paint=null;if(p.n)after();else hist.pop()};
+window.addEventListener('pointerup',e=>{if(paint&&e.pointerId===paint.id){endPaint();skipClick=Date.now()}});
+window.addEventListener('pointercancel',e=>{if(paint&&e.pointerId===paint.id)endPaint()});
 board.addEventListener('pointerup',e=>{
   if(!hold||e.pointerId!==hold.id)return;const h=hold;endHold();skipClick=Date.now();
   if(h.done||h.moved)return;
