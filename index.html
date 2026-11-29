@@ -269,6 +269,44 @@ body[data-skin=nocturne]{--fxRing:#F4F0FA;--fxA:#F4F0FA;--fxB:#B9B2CC;--spin:-50
 
 /* a drag across the board paints crosses, so the page must not scroll under the finger */
 .board,.board .cell{touch-action:none!important}
+
+/* leaderboard and save codes */
+.lbName{background:color-mix(in srgb,var(--accent) 8%,var(--card));border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.lbName>b{font:700 19px/1.2 var(--tfont),sans-serif;color:var(--ink)}
+.lbName p{margin:6px 0 0;font-size:13px;color:var(--muted);line-height:1.45}
+.lbRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.lbSmall{all:unset;box-sizing:border-box;padding:9px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:14px;cursor:pointer;min-height:44px;display:inline-flex;align-items:center}
+.lbSmall:focus-visible,.lbDel:focus-visible,.lbLink:focus-visible,.nm:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.lbForm{display:flex;gap:8px;margin-top:10px}
+.lbForm[hidden]{display:none}
+.lbForm input{flex:1;min-width:0;box-sizing:border-box;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 16px system-ui,sans-serif}
+.lbTip{font-size:12.5px;color:var(--muted);margin:8px 0 0!important;line-height:1.45}
+.lbTip:empty{display:none}
+.lbToggle{display:flex;align-items:center;gap:10px;margin-top:12px;font-weight:700;font-size:14px;color:var(--ink);min-height:44px;cursor:pointer}
+.lbToggle input{width:22px;height:22px;accent-color:var(--accent)}
+.lbCode{display:flex;align-items:center;gap:10px;margin:0!important;flex-wrap:wrap}
+.lbCode code{font:800 18px/1 ui-monospace,Menlo,monospace;letter-spacing:.06em;color:var(--ink);background:color-mix(in srgb,var(--accent) 10%,var(--card));padding:10px 12px;border-radius:10px;user-select:all}
+.lbDel{all:unset;margin-top:14px;font-size:13px;font-weight:700;color:var(--err);cursor:pointer;min-height:44px;display:inline-flex;align-items:center}
+.lbLink{all:unset;cursor:pointer;font-weight:700;color:var(--accent);font-size:15px;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+#wRank{margin:2px 0 0;text-align:center}
+#wRank[hidden]{display:none}
+.lbTabs{display:flex;gap:6px;background:color-mix(in srgb,var(--accent) 8%,var(--card));padding:4px;border-radius:14px;margin:4px 0 12px}
+.lbTabs button{all:unset;flex:1;text-align:center;padding:10px;border-radius:10px;font-weight:800;font-size:14px;color:var(--muted);cursor:pointer}
+.lbTabs button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 2px 8px -4px #0004}
+#lbList ol{list-style:none;margin:0;padding:0}
+#lbList li{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:8px;padding:6px 8px;border-radius:12px}
+#lbList li:nth-child(odd):not(.lbFact){background:color-mix(in srgb,var(--line) 40%,transparent)}
+#lbList li.me{background:color-mix(in srgb,var(--accent) 16%,var(--card))!important;outline:2px solid color-mix(in srgb,var(--accent) 40%,transparent)}
+#lbList .rk{font-weight:800;color:var(--muted);text-align:center}
+#lbList .nm{all:unset;font-weight:700;color:var(--ink);overflow-wrap:anywhere;min-height:36px;display:flex;align-items:center;cursor:default}
+#lbList .nm[data-g]{cursor:pointer}
+#lbList .nm i{font-style:normal;color:var(--muted);font-weight:600;margin-left:4px}
+#lbList li>b{font-variant-numeric:tabular-nums;color:var(--ink)}
+#lbList li.lbFact{display:block;font-size:13px;color:var(--muted);line-height:1.45;padding:4px 10px 10px 50px;background:none}
+.lbNote{color:var(--muted);text-align:center;padding:18px 6px;margin:0}
+#lbMe{margin:10px 0 0;text-align:center;font-size:14px;color:var(--ink)}
+#lbMe:empty{display:none}
+.mapBtns{display:flex;gap:8px}
 </style>
 </head>
 <body data-skin="wisteria">
@@ -304,7 +342,7 @@ body[data-skin=nocturne]{--fxRing:#F4F0FA;--fxA:#F4F0FA;--fxB:#B9B2CC;--spin:-50
 
 <!-- star map: galaxy mode -->
 <div class="map" id="map" role="dialog" aria-modal="true" aria-labelledby="mapTitle" hidden>
-  <div class="mapTop"><div><h2 id="mapTitle">Star map</h2><span class="mtot" id="mapTot"></span></div><button class="icon mapX" id="mapClose" aria-label="Back to the puzzle">✕</button></div>
+  <div class="mapTop"><div><h2 id="mapTitle">Star map</h2><span class="mtot" id="mapTot"></span></div><div class="mapBtns"><button class="icon mapX" id="lbMapBtn" aria-label="Leaderboard"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M9 21V9h6v12"/><path d="M3 21v-7h6"/><path d="M15 21v-4h6v4"/><path d="M2 21h20"/></svg></button><button class="icon mapX" id="mapClose" aria-label="Back to the puzzle">✕</button></div></div>
   <div class="mapBody" id="mapBody"></div>
 </div>
 
@@ -346,7 +384,20 @@ body[data-skin=nocturne]{--fxRing:#F4F0FA;--fxA:#F4F0FA;--fxB:#B9B2CC;--spin:-50
       <button class="btn ghost" id="resumeBtn">Back to game</button>
       <button class="btn" id="newBtn">Play</button>
     </div>
+    <h3>You on the leaderboard</h3>
+    <div id="lbYou"></div>
     <p class="legal">© 2026 WayMade</p>
+  </div>
+</div>
+
+<!-- leaderboard -->
+<div class="overlay full" id="lb" role="dialog" aria-modal="true" aria-labelledby="lbTitle" hidden>
+  <div class="sheet">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><h2 id="lbTitle" style="margin:0">Leaderboard</h2><button class="icon" id="lbClose" aria-label="Close the leaderboard">✕</button></div>
+    <div class="lbTabs" id="lbTabs" role="group" aria-label="Which leaderboard"><button type="button" data-p="week" aria-pressed="true">This week</button><button type="button" data-p="all" aria-pressed="false">All time</button></div>
+    <div id="lbList" aria-live="polite"></div>
+    <p id="lbMe"></p>
+    <p class="lbTip" style="text-align:center">Points for every board you solve. The week starts on Monday. Tap a name to learn what it’s named after.</p>
   </div>
 </div>
 
@@ -363,6 +414,7 @@ body[data-skin=nocturne]{--fxRing:#F4F0FA;--fxA:#F4F0FA;--fxB:#B9B2CC;--spin:-50
   <div class="sheet"><div class="grab"></div>
     <h2 id="winTitle">Solved!</h2>
     <p id="winMsg"></p>
+    <p id="wRank" hidden></p>
     <div class="pts" id="wPts"></div>
     <div class="winstats"><div><b id="wTime">0:00</b><span>Time</span></div><div><b id="wHints">0</b><span>Hints</span></div><div><b id="wBest">0:00</b><span>Best</span></div></div>
     <div class="prog" id="prog"></div>
@@ -515,7 +567,7 @@ const HOLD_MS=450;
 const fmt=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
 const savePrefs=()=>store(KEY+'-prefs',prefs),saveGame=()=>store(KEY+'-game',S);
 const board=$('#board');let cells=[];
-const anyOpen=()=>!$('#intro').hidden||!$('#start').hidden||!$('#win').hidden||!$('#lose').hidden||!$('#map').hidden||!$('#trick').hidden||!$('#hintAsk').hidden;
+const anyOpen=()=>!$('#intro').hidden||!$('#start').hidden||!$('#win').hidden||!$('#lose').hidden||!$('#map').hidden||!$('#trick').hidden||!$('#hintAsk').hidden||!$('#lb').hidden;
 function toast(msg,ms=2200){const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),ms)}
 
 function buildBoard(){
@@ -652,7 +704,7 @@ function win(){
   const up=nextBand(t),offer=fresh&&up&&b>=CROSS&&(b-CROSS)%100===0&&t===tier();S.offer=offer?up.id:null;saveGame();
   cells.forEach((c,i)=>{const v=c.querySelector('.v');if(v)v.style.animationDelay=(Math.floor(i/n)+i%n)*60+'ms';c.classList.add('bloom')});
   setTimeout(()=>{cells.forEach(c=>c.classList.remove('bloom'));
-    const tot=points();
+    const tot=points();if(fresh)lbWin();else{const r=$('#wRank');if(r)r.hidden=true}
     $('#wPts').innerHTML=fresh?`<svg aria-hidden="true"><use href="#s-moon"/></svg><b>+${K.pts}</b><span>${K.pts===1?'point':'points'}</span><span class="tot"><b>${tot}</b>total</span>`
       :`<svg aria-hidden="true" class="dim"><use href="#s-moon"/></svg><span>Already solved, no new points</span><span class="tot"><b>${tot}</b>total</span>`;
     $('#wTime').textContent=fmt(S.time);$('#wHints').textContent=S.hints;$('#wBest').textContent=fmt(prefs.best[bk]);$('#prog').hidden=true;
@@ -696,7 +748,7 @@ function rulesViz(){
 }
 const openIntro=()=>{opts();rulesViz();$('#intro').hidden=false};
 const closeIntro=()=>{$('#intro').hidden=true;prefs.seen=true;savePrefs();maybeTrick()};
-function openStart(){$('#win').hidden=true;$('#intro').hidden=true;$('#lose').hidden=true;opts();$('#start').hidden=false}
+function openStart(){lbYou();$('#win').hidden=true;$('#intro').hidden=true;$('#lose').hidden=true;opts();$('#start').hidden=false}
 function closeStart(){$('#start').hidden=true}
 $('#start').addEventListener('click',e=>{
   const o=e.target.closest('.opt');if(!o)return;
@@ -871,6 +923,131 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&S)saveGame
 applySym();
 if(S){buildBoard();render();if(S.done&&!S.lost){if(prefs.mode==='galaxy')openMap();else playOn()}else if(S.lost)$('#lose').hidden=false}
 else playOn(); // brand new players start at board 1 of their tier
+/* ---- players, save codes and the leaderboard (talks to worker/ on Cloudflare) ---- */
+const LB_WORDS=['Bright','Brave','Calm','Clever','Cosmic','Curious','Dancing','Daring','Dreamy','Eager','Fearless','Friendly','Gentle','Glowing','Happy','Humble','Jolly','Kind','Lucky','Lunar','Mighty','Nimble','Noble','Orbiting','Patient','Playful','Quick','Quiet','Radiant','Shining','Silver','Sleepy','Smiling','Solar','Sparkly','Speedy','Spinning','Starry','Steady','Swift','Twirling','Wandering','Wise','Zippy'];
+// short names for PLACES, in the same order (null = not used). Must match worker/names.js
+const LB_PLACES=['Moon','Mars','Phobos','Asteroid','Ceres','Jupiter','Europa','Saturn','Titan',null,'Neptune','Pluto','Kuiper','Oort','Proxima','Sirius','Matariki','Betelgeuse','Orion','Ring','Crab','Eagle','Omega',null,'Magellan',null,'Andromeda','Triangulum','Centaurus','Bode','Pinwheel','Sombrero','Whirlpool','Virgo',null,'Quintet','Coma','Hoag','Quasar','Dawn'];
+const LB_KEY=KEY+'-player';
+const lbCnt=p=>p&&p.tp?Object.values(p.tp).reduce((a,x)=>a+((x&&x.cleared||'').split('1').length-1),0):-1;
+const me=Object.assign({code:null,gen:null,own:null,board:true,rank:null,weekRank:null},load(LB_KEY)||{});
+const saveMe=()=>store(LB_KEY,me);
+const rnd=n=>Math.floor(Math.random()*n);
+const lbGen=()=>{const ps=LB_PLACES.map((w,i)=>w?i:-1).filter(i=>i>=0);return[rnd(LB_WORDS.length),ps[rnd(ps.length)],1+rnd(99)]};
+const genTxt=g=>g&&LB_WORDS[g[0]]&&LB_PLACES[g[1]]?`${LB_WORDS[g[0]]} ${LB_PLACES[g[1]]} ${g[2]}`:'';
+const myName=()=>me.own||genTxt(me.gen);
+if(!me.gen){me.gen=lbGen();saveMe()}
+const factFor=g=>{const p=g&&PLACES[g[1]];return p&&p.name?{place:p.name,what:p.kind,fact:p.fact}:null};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// talking to the server. Quietly does nothing when offline or on an address without the server.
+async function api(path,body,opts={}){
+  const h={'content-type':'application/json'};if(me.code)h['x-nova-code']=me.code;
+  const r=await fetch('/api/'+path,{method:body?'POST':'GET',headers:h,body:body?JSON.stringify(body):undefined,cache:'no-store'});
+  const type=r.headers.get('content-type')||'';
+  if(!type.includes('json'))throw Object.assign(new Error('none'),{none:true});
+  const d=await r.json();if(!r.ok)throw Object.assign(new Error(d.error||'error'),{status:r.status,why:d.error});
+  return d}
+const nameBody=()=>me.own?{own:me.own}:{gen:me.gen};
+const saveBody=()=>({p:load(KEY+'-prefs'),g:load(KEY+'-game')});
+function took(d){
+  if(d.code)me.code=d.code;
+  if(d.own)me.own=d.name;else{me.own=null;if(d.gen)me.gen=d.gen}
+  me.board=d.board;me.rank=d.rank;me.weekRank=d.weekRank;saveMe();return d}
+let syncing=null;
+function lbSync(){
+  if(syncing)return syncing;
+  const body={...nameBody(),board:me.board,points:points(),save:saveBody()};
+  syncing=(me.code?api('sync',body).catch(e=>{if(e.status===404){me.code=null;return api('join',body)}throw e}):api('join',body))
+    .then(took).finally(()=>{syncing=null});
+  return syncing}
+addEventListener('online',()=>{if(me.code)lbSync().catch(()=>{})});
+
+// after a win: back up, and show where they are on the board
+function lbWin(){
+  const el=$('#wRank');if(!el)return;el.hidden=true;
+  if(!me.board){lbSync().catch(()=>{});return}
+  lbSync().then(d=>{
+    if(!d.weekRank&&!d.rank)return;
+    el.innerHTML=`<button type="button" class="lbLink">${d.weekRank?`You are <b>#${d.weekRank}</b> this week`:`You are <b>#${d.rank}</b> of all time`} <span aria-hidden="true">›</span></button>`;
+    el.hidden=false;el.querySelector('button').onclick=()=>openLB(d.weekRank?'week':'all')}).catch(()=>{})}
+
+// ---- the leaderboard sheet ----
+let lbPeriod='week',lbWas=[];
+function openLB(period){
+  if(period)lbPeriod=period;
+  // hide what's open, and bring it back on close
+  lbWas=['#win','#lose','#start','#intro','#trick','#map','#hintAsk'].filter(s=>{const e=$(s);return e&&!e.hidden});
+  lbWas.forEach(s=>{$(s).hidden=true});
+  $('#lb').hidden=false;drawLB()}
+function closeLB(){$('#lb').hidden=true;lbWas.forEach(s=>{$(s).hidden=false});if(lbWas.includes('#start'))lbYou();lbWas=[]}
+async function drawLB(){
+  const list=$('#lbList'),foot=$('#lbMe');
+  document.querySelectorAll('#lbTabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===lbPeriod));
+  list.innerHTML='<p class="lbNote">Loading…</p>';foot.innerHTML='';
+  if(!navigator.onLine){list.innerHTML='<p class="lbNote">The leaderboard needs the internet. Your points are safe on this device and will be added next time you are online.</p>';return}
+  try{
+    if(me.board)await lbSync().catch(()=>{});
+    const d=await api('board?period='+lbPeriod);
+    if(!d.rows.length)list.innerHTML=`<p class="lbNote">${lbPeriod==='week'?'Nobody has scored yet this week. Solve a board to be first!':'No scores yet.'}</p>`;
+    else list.innerHTML=d.rows.map(r=>`<li class="${r.me?'me':''}"><span class="rk">${r.rank}</span><button type="button" class="nm" ${r.gen?`data-g="${r.gen.join(',')}"`:''}>${esc(r.name)}${r.me?' <i>(you)</i>':''}</button><b>${r.points}</b></li>`).join('');
+    if(d.rows.length)list.innerHTML=`<ol>${list.innerHTML}</ol>`;
+    list.querySelectorAll('button[data-g]').forEach(b=>b.onclick=()=>{
+      const open=b.parentNode.nextElementSibling;if(open&&open.classList.contains('lbFact')){open.remove();return}
+      list.querySelectorAll('.lbFact').forEach(x=>x.remove());
+      const f=factFor(b.dataset.g.split(',').map(Number));if(!f)return;
+      b.parentNode.insertAdjacentHTML('afterend',`<li class="lbFact">Named after <b>${esc(f.place)}</b> (${esc(f.what[0].toLowerCase()+f.what.slice(1))}). ${esc(f.fact)}</li>`)});
+    if(!me.board)foot.innerHTML='You are not on the leaderboard. You can change that in Settings.';
+    else if(d.me&&d.me.rank&&!d.rows.some(r=>r.me))foot.innerHTML=`You: <b>#${d.me.rank}</b> with ${d.me.points} points`;
+    else if(d.me&&!d.me.rank)foot.innerHTML=lbPeriod==='week'?'Solve a board this week to get on this list.':'Solve a board to get on this list.';
+  }catch(e){
+    list.innerHTML=`<p class="lbNote">${e.none?'The leaderboard isn’t on this web address yet.':'The leaderboard can’t be reached right now. Try again soon.'}</p>`}}
+
+// ---- "You" in Settings: name, fact, save code ----
+function lbYou(){
+  const box=$('#lbYou');if(!box)return;
+  const f=!me.own&&factFor(me.gen);
+  box.innerHTML=`
+    <div class="lbName"><b>${esc(myName())}</b>${f?`<p>Named after <b>${esc(f.place)}</b> (${esc(f.what[0].toLowerCase()+f.what.slice(1))}). ${esc(f.fact)}</p>`:''}</div>
+    <div class="lbRow"><button type="button" class="lbSmall" id="lbNew">New space name</button><button type="button" class="lbSmall" id="lbType">Type my own</button></div>
+    <form class="lbForm" id="lbOwnF" hidden><input id="lbOwn" maxlength="18" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Your name for the board" aria-label="Your name for the board"><button class="lbSmall">Save</button></form>
+    <p class="lbTip">Please don’t use your real full name.</p>
+    <label class="lbToggle"><input type="checkbox" id="lbOn" ${me.board?'checked':''}> Show me on the leaderboard</label>
+    <h3>Your save code</h3>
+    ${me.code?`<p class="lbCode"><code id="lbCodeTxt">${esc(me.code)}</code><button type="button" class="lbSmall" id="lbCopy">Copy</button></p>
+      <p class="lbTip">Write this down or take a screenshot. Type it on any device to bring back your name and progress. Keep it to yourself, like a password.</p>`
+     :`<p class="lbTip">You get a save code after your first solved board when you are online. It brings back your progress on any device.</p>`}
+    <div class="lbRow"><button type="button" class="lbSmall" id="lbUse">Use a save code</button><button type="button" class="lbSmall" id="lbSee">Leaderboard</button></div>
+    <form class="lbForm" id="lbUseF" hidden><input id="lbCodeIn" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ORION-LUNA-7K3P" aria-label="Save code"><button class="lbSmall">Bring back</button></form>
+    ${me.code?'<button type="button" class="lbDel" id="lbDel">Delete my leaderboard info</button>':''}
+    <p class="lbTip" id="lbMsg" role="status"></p>`;
+  const msg=t=>{$('#lbMsg').textContent=t};
+  $('#lbNew').onclick=()=>{me.gen=lbGen();me.own=null;saveMe();lbYou();if(me.code)lbSync().catch(()=>{})};
+  $('#lbType').onclick=()=>{$('#lbOwnF').hidden=false;$('#lbOwn').value=me.own||'';$('#lbOwn').focus()};
+  $('#lbOwnF').onsubmit=async e=>{e.preventDefault();const v=$('#lbOwn').value.trim();if(!v)return;
+    try{const d=await api(me.code?'sync':'join',{own:v,board:me.board,points:points(),save:saveBody()});
+      if(d.nameError){msg(d.nameError);return}took(d);lbYou();msg('Name saved.')}
+    catch(e){msg(e.status===422?e.why:'You need to be online to choose your own name.')}};
+  $('#lbOn').onchange=e=>{me.board=e.target.checked;saveMe();if(me.code)lbSync().catch(()=>{})};
+  if($('#lbCopy'))$('#lbCopy').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(me.code).then(()=>msg('Copied.'),()=>{})};
+  $('#lbSee').onclick=()=>openLB();
+  $('#lbUse').onclick=()=>{$('#lbUseF').hidden=false;$('#lbCodeIn').focus()};
+  $('#lbUseF').onsubmit=async e=>{e.preventDefault();const code=$('#lbCodeIn').value.trim();if(!code)return;
+    try{const d=await api('restore',{code});
+      const here=lbCnt(load(KEY+'-prefs')),there=d.save&&d.save.p?lbCnt(d.save.p):0;
+      me.code=d.code;took(d);
+      if(there>=here&&d.save&&d.save.p){store(KEY+'-prefs',d.save.p);if(d.save.g)store(KEY+'-game',d.save.g);location.reload();return}
+      lbSync().catch(()=>{});lbYou();msg('Welcome back! This device already had more boards done, so we kept them.')}
+    catch(e){msg(e.why||'You need to be online to use a save code.')}};
+  if($('#lbDel'))$('#lbDel').onclick=async()=>{
+    if($('#lbDel').dataset.sure!=='1'){$('#lbDel').dataset.sure='1';$('#lbDel').textContent='Tap again to delete. Your progress on this device stays.';return}
+    try{await api('leave',{});me.code=null;me.own=null;me.board=false;me.rank=me.weekRank=null;saveMe();lbYou();msg('Deleted. You are off the leaderboard.')}
+    catch(e){msg('You need to be online to delete it.')}};
+}
+$('#lbClose').addEventListener('click',closeLB);
+$('#lb').addEventListener('click',e=>{if(e.target.id==='lb')closeLB()});
+$('#lbTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){lbPeriod=b.dataset.p;drawLB()}});
+$('#lbMapBtn').addEventListener('click',()=>openLB());
+
 if(!prefs.seen)openIntro();
 else if(!prefs.mapSeen)setTimeout(()=>{if($('#map').hidden&&!prefs.mapSeen)toast('New: 10,000 boards. Tap Map for the star map',3400)},600);
 }

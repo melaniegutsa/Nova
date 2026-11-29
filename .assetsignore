@@ -7,3 +7,8 @@ wrangler.jsonc
 .nojekyll
 README.md
 .gitignore
+worker
+migrations
+test
+package.json
+package-lock.json
