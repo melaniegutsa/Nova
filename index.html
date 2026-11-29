@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Nova</title>
+<meta name="description" content="Nova: a calm daily logic puzzle by WayMade.">
+<meta name="theme-color" content="#F3EBF7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Nova">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&family=Comfortaa:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful, calm, a small daily treat
+   IDEA: a stained-glass window you fill one jewel per pane
+   PICTURE: the coloured-region board, large and centred, your symbol in it
+   COLOUR and TYPE: Wisteria core; Nocturne chrome goth; Blush pink; Denim blue. Nunito body, a title face per skin
+   LAYOUT: phone stack (title, board, tools); sheets slide up from the bottom and leave the board visible */
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{margin:0;min-height:100dvh;font:16px/1.55 'Nunito',system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow-x:clip;color-scheme:light;--bg:#F3EBF7;--card:#fff;--ink:#3b1d4a;--muted:#7d5a8f;--line:#eadcf1;--grid:#00000042;--sel:#3b1d4a;--err:#c92a5a;--warn:#f28c28;--ok:#2e9e6b;--accent:#853DA6;--accentInk:#fff;--x:#3b1d4a99;--tfont:'Comfortaa';--title:linear-gradient(90deg,#853DA6,#B47BCE)}
+body[data-skin=wisteria]{--r0:#C9A0DC;--r1:#E8C8F0;--r2:#B8B8EE;--r3:#F2C6E3;--r4:#A98BD0;--r5:#D6C7E8;--r6:#9FB6E6;--r7:#DDA7C8;--r8:#8F7CC7;--cellInk:#3b1d4a;--cellX:#3b1d4a99;--symCol:#853DA6}
+body[data-skin=nocturne]{--r0:#1E1B24;--r1:#4A3F55;--r2:#7C7A8A;--r3:#2F3A4A;--r4:#5B2A3A;--r5:#8A8796;--r6:#3B3242;--r7:#5F6B7A;--r8:#6B4F7A;--cellInk:#EDE6F3;--cellX:#EDE6F3b3;--symCol:#D8D2E0;--grid:#ffffff4d}
+body[data-skin=blush]{--r0:#FFC2D6;--r1:#FFDDE8;--r2:#FF9FBF;--r3:#FFD1B8;--r4:#F7A8B8;--r5:#FFE4C4;--r6:#E89AC7;--r7:#FFB3A7;--r8:#FBD5E6;--cellInk:#5b2140;--cellX:#5b214099;--symCol:#E0407F}
+body[data-skin=denim]{--r0:#BFD8F2;--r1:#7FA7D9;--r2:#4F79B5;--r3:#A9D6E5;--r4:#9FB3C8;--r5:#CFE0F5;--r6:#6FA8DC;--r7:#B7C7E8;--r8:#86B8B0;--cellInk:#14283c;--cellX:#14283c99;--symCol:#24507A}
+
+main{--bw:max(260px,min(calc(100vw - 24px),600px,calc(100dvh - 300px)));position:relative;min-height:100dvh;display:grid;justify-content:center;align-content:center;gap:12px;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-right))}
+.top{width:var(--bw);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-size:13px;font-weight:800;color:var(--muted);line-height:1}
+.logo{display:flex;align-items:center;gap:14px}
+
+.bar{width:2px;height:24px;border-radius:1px;background:#2A165038;flex:none;transform:translateY(-2px)}
+h1{margin:0;font:400 40px/1.1 var(--tfont),serif;letter-spacing:.01em;padding-bottom:4px;color:transparent;-webkit-background-clip:text;background-clip:text;
+  background-image:linear-gradient(90deg,#2A1650,#2A1650);
+  }
+@keyframes sheen{0%,35%{background-position:100% 0,0 0}75%,100%{background-position:0 0,0 0}}
+.wordmark{position:relative;display:inline-flex;flex-direction:column;align-items:flex-start}
+.byline{font:700 11px/1 'Nunito',system-ui,sans-serif;letter-spacing:.06em;color:#2A165080;margin:0 0 -2px 2px}
+h1 .nova-o{display:inline-block;width:1.3em;height:1.3em;vertical-align:-.38em;margin:0 -.153em 0 -.237em;transform:rotate(-10deg)}
+.tw{position:absolute;width:8px;height:8px;pointer-events:none;opacity:0;transform:scale(var(--s,1));
+  background:radial-gradient(circle,#fff8e6 0 18%,transparent 20%),conic-gradient(from 0deg,transparent 0 40%,#f0d98a 50%,transparent 60%,transparent 90%,#f0d98a 100%),conic-gradient(from 90deg,transparent 0 40%,#f0d98a 50%,transparent 60%,transparent 90%,#f0d98a 100%);
+  clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);background:#f6e7b5;animation:tw 10s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes tw{0%,100%{opacity:0;transform:scale(0) rotate(0deg)}6%{opacity:.9;transform:scale(var(--s,1)) rotate(15deg)}13%{opacity:0;transform:scale(0) rotate(35deg)}}
+@media(prefers-reduced-motion:reduce){.tw{display:none}}
+@media(prefers-reduced-motion:reduce){h1{animation:none;background-image:linear-gradient(90deg,#2A1650,#2A1650)}}
+.sub{width:var(--bw);display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted);font-weight:700;margin-bottom:-4px}
+.lives{display:inline-flex;gap:6px;align-items:center;color:var(--ink)}
+.lives i{width:12px;height:12px;border-radius:50%;background:#2A1650;display:inline-block}.lives i.lost{background:transparent;border:2px solid #2A165066}
+.icon{all:unset;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--accent);cursor:pointer;flex:none;font-weight:800}
+.icon:focus-visible,.tool:focus-visible,.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+.board{container-type:inline-size;width:var(--bw);aspect-ratio:1;display:grid;background:var(--card);border:1px solid var(--grid);border-radius:12px;overflow:hidden;box-shadow:0 14px 40px -18px #0006;touch-action:manipulation}
+.cell{all:unset;box-sizing:border-box;display:grid;place-items:center;position:relative;cursor:pointer;line-height:1;font-weight:800;color:var(--cellInk);border:1px solid var(--grid);touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* press and hold: a soft disc of the mark colour fills the cell while the finger is down, then the mark lands */
+.cell::after{content:"";position:absolute;inset:14%;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--symCol) 55%,transparent),color-mix(in srgb,var(--symCol) 22%,transparent) 70%);box-shadow:0 0 0 2px color-mix(in srgb,var(--symCol) 45%,transparent);transform:scale(0);opacity:0;pointer-events:none}
+.cell.holding::after{animation:holdfill var(--hold) linear forwards}
+@keyframes holdfill{0%{transform:scale(.15);opacity:.35}100%{transform:scale(1);opacity:1}}
+.cell .v{width:calc(62cqw / var(--n));height:calc(62cqw / var(--n));display:block;color:var(--symCol);transform:scale(.9)}
+.cell .v svg,.ico{width:100%;height:100%;fill:currentColor;display:block}
+.syms .opt.sym{justify-items:center;text-align:center;color:var(--c);padding:10px 6px;gap:6px}.syms .opt.sym .ico{width:40px;height:40px}.syms .opt.sym b{color:var(--ink);font-size:14px}.syms .opt.sym .dots i{width:12px;height:12px}
+.cell .x{font-size:calc(40cqw / var(--n));color:var(--cellX);font-weight:700}
+.cell.err{box-shadow:inset 0 0 0 3px var(--err)}
+.cell .wx{position:relative;z-index:1;font-size:calc(56cqw / var(--n));font-weight:900;color:#FF8A3D;text-shadow:0 0 1px #2A1650,0 0 6px #2A1650cc}
+/* a wrong square dims briefly with a midnight veil, then returns to its usual colour */
+.cell.miss::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,#2A165066,#2A165040 70%);animation:veil .75s ease-in-out both}
+@keyframes veil{0%,100%{opacity:0}40%,60%{opacity:1}}
+/* wrong guess: the opposite of the lock-in. The mark appears, dots and a ring are pulled inwards, the mark shrinks away, the square dims, then the ✕ settles in */
+.cell.miss{animation:missdim .7s ease-in-out}
+@keyframes missdim{0%,100%{filter:none}40%{filter:brightness(.82) saturate(.6)}}
+.cell.miss .wx{animation:wxin .28s .38s ease-out both}
+@keyframes wxin{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.1);opacity:1}100%{transform:scale(1)}}
+.fx .ghost{position:absolute;left:19%;top:19%;width:62%;height:62%;color:var(--symCol);animation:ghost .4s ease-in forwards}
+.fx .ghost svg{width:100%;height:100%}
+@keyframes ghost{0%{opacity:.95;transform:scale(1)}100%{opacity:0;transform:scale(.25) rotate(25deg)}}
+.fx.in b{animation:ringin .38s ease-in forwards}
+@keyframes ringin{0%{opacity:0;transform:rotate(var(--tilt,0deg)) scaleY(var(--sy,1)) scale(1.35)}30%{opacity:.8}100%{opacity:0;transform:rotate(var(--tilt,0deg)) scaleY(var(--sy,1)) scale(.3)}}
+.fx.in i{animation:dotin .38s ease-in forwards;animation-delay:var(--dl,0s)}
+@keyframes dotin{0%{opacity:0;transform:rotate(var(--a)) translateX(calc(64cqw / var(--n))) scale(.5)}30%{opacity:.9}100%{opacity:0;transform:rotate(var(--a)) translateX(0) scale(.3)}}
+
+.cell.sel{box-shadow:inset 0 0 0 3px var(--sel)}
+.cell.hintCell{animation:pulse 1s ease-in-out 3}
+.cell.pop .v{animation:pop .28s ease-out}
+.cell.shake{animation:shake .35s}
+.cell.bloom .v{animation:bloom .7s ease-out both}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.1)}100%{transform:scale(.9)}}
+@keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+@keyframes pulse{50%{box-shadow:inset 0 0 0 4px var(--accent)}}
+@keyframes bloom{0%{transform:scale(.9)}45%{transform:scale(1.35) rotate(-8deg)}100%{transform:scale(1)}}
+.fx{position:absolute;inset:0;pointer-events:none;z-index:3}
+.cell.fxOn{z-index:2;overflow:visible}
+/* lock-in flourish: an orbit ring (or two) and a few round glowing dots, about 0.45s. No sparkle shapes. */
+.fx b{position:absolute;left:15%;top:15%;width:70%;height:70%;border-radius:50%;border:3px solid var(--fxRing);box-shadow:0 0 10px var(--fxRing),inset 0 0 8px var(--fxRing);opacity:0;animation:fxring .45s ease-out forwards}
+@keyframes fxring{0%{opacity:.9;transform:rotate(var(--tilt,0deg)) scaleY(var(--sy,1)) scale(.45)}100%{opacity:0;transform:rotate(var(--tilt,0deg)) scaleY(var(--sy,1)) scale(1.4)}}
+.fx i{position:absolute;left:50%;top:50%;width:clamp(6px,calc(14cqw / var(--n)),11px);height:clamp(6px,calc(14cqw / var(--n)),11px);border-radius:50%;background:var(--c);box-shadow:0 0 8px 1px var(--c);opacity:0;translate:-50% -50%;animation:fxdot .48s cubic-bezier(.2,.7,.3,1) forwards;animation-delay:var(--dl,0s)}
+@keyframes fxdot{0%{opacity:0;transform:rotate(var(--a)) translateX(calc(12cqw / var(--n))) scale(.6)}25%{opacity:1}100%{opacity:0;transform:rotate(calc(var(--a) + var(--spin,0deg))) translateX(calc(68cqw / var(--n))) scale(.45)}}
+body[data-skin=wisteria]{--fxRing:#9A4FC0;--fxA:#B47BCE;--fxB:#F2A65E;--spin:120deg}
+body[data-skin=blush]{--fxRing:#E0407F;--fxA:#F48FB8;--fxB:#C2185B;--spin:0deg}
+body[data-skin=denim]{--fxRing:#BFE0FF;--fxA:#DCEEFF;--fxB:#24507A;--spin:0deg}
+body[data-skin=nocturne]{--fxRing:#F4F0FA;--fxA:#F4F0FA;--fxB:#B9B2CC;--spin:-50deg}
+/* then the colour area the mark completes glows, rippling out from the mark */
+.cell.rglow{animation:rglow .75s ease-in-out both;animation-delay:var(--rd,0s)}
+@keyframes rglow{0%,100%{filter:none;box-shadow:inset 0 0 0 0 transparent}45%{filter:brightness(1.14) saturate(1.2);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--fxRing) 60%,transparent),inset 0 0 22px color-mix(in srgb,var(--fxA) 75%,transparent)}}
+@media(prefers-reduced-motion:reduce){.fx{display:none}.cell.miss,.cell.miss .wx{animation:none!important}.cell.miss::before{display:none}}
+@media(prefers-reduced-motion:reduce){.cell,.cell .v{animation:none!important}.sheet{animation:none!important}.cell.holding::after{animation:none!important;transform:scale(1);opacity:.7}}
+
+.controls{width:var(--bw);display:grid;gap:10px}
+.how{font-size:14px;color:var(--muted);text-align:center;margin:0}
+.how b{color:var(--ink)}
+.tools{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.tips{display:flex;align-items:center;gap:8px;justify-content:center}.tips .how{flex:1}.tipx{all:unset;cursor:pointer;font-size:12px;font-weight:800;color:var(--accent);padding:6px 8px;border-radius:8px}
+.tips[hidden]{display:none}
+.tool{all:unset;display:grid;justify-items:center;gap:2px;padding:9px 0;border-radius:14px;background:var(--card);border:1px solid var(--line);color:var(--ink);font-size:11px;font-weight:700;cursor:pointer;position:relative;white-space:nowrap}
+.tool svg{width:22px;height:22px;color:var(--accent)}
+.tool[aria-pressed=true]{background:var(--accent);color:var(--accentInk);border-color:var(--accent)}
+.tool[aria-pressed=true] svg{color:var(--accentInk)}
+.toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translate(-50%,0);z-index:20;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-weight:700;font-size:14px;box-shadow:0 10px 30px -10px #0008;max-width:min(92vw,420px);text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+
+@media(max-height:640px){.tips{display:none}.tool{padding:7px 0}.tool svg{width:18px;height:18px}}
+
+/* sheets: slide up, board stays visible above */
+.overlay{position:fixed;inset:0;z-index:10;display:grid;align-items:end;justify-items:center;background:#0002}
+.overlay.full{background:color-mix(in srgb,var(--bg) 60%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);align-items:center;padding:16px;overflow-y:auto}
+.sheet{width:min(600px,100%);background:var(--card);border:1px solid var(--line);border-radius:22px 22px 0 0;padding:14px clamp(16px,4vw,28px) max(18px,env(safe-area-inset-bottom));box-shadow:0 -20px 60px -30px #0008;max-height:82dvh;overflow-y:auto;animation:up .3s ease-out}
+.overlay.full .sheet{border-radius:22px;max-height:calc(100dvh - 32px);animation:none}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.grab{width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 10px}
+.sheet h2{margin:0 0 2px;font:400 28px/1.1 var(--tfont),serif;background:var(--title);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:4px}
+.sheet h3{margin:16px 0 8px;font-size:15px;color:var(--ink)}
+.sheet p{margin:0;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.syms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.opt{all:unset;box-sizing:border-box;display:grid;gap:4px;padding:10px 12px;border-radius:14px;border:2px solid var(--line);cursor:pointer;background:var(--card)}
+.opt[aria-checked=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--card))}
+.opt b{font-size:15px}.opt span{font-size:13px;color:var(--muted)}
+.syms .opt{place-items:center;padding:8px 0;font-size:26px;min-height:48px}
+.dots{display:flex;gap:4px}.dots i{width:18px;height:18px;border-radius:50%;border:1px solid #0002}
+.tiers{display:grid;gap:6px}.tiers .opt{grid-template-columns:1fr auto;align-items:center;padding:8px 12px}
+.tiers .opt .st{grid-column:2;grid-row:1/3;font-size:13px;color:var(--muted);text-align:right;white-space:nowrap}
+.tiers .opt[aria-disabled=true]{opacity:.45;cursor:not-allowed}
+.hintTxt{font-size:12px;font-weight:700;color:var(--muted);margin-left:6px}.hintTxt button{all:unset;cursor:pointer;text-decoration:underline}
+.btns{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn{all:unset;flex:1 1 150px;text-align:center;padding:14px 18px;border-radius:14px;font-weight:800;cursor:pointer;background:var(--accent);color:var(--accentInk)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.rulesV{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.rulesV div{display:grid;gap:6px;justify-items:center;text-align:center;font-size:13px;font-weight:700;color:var(--muted);line-height:1.25}
+.rulesV svg{width:100%;max-width:120px;aspect-ratio:1;border:1px solid #00000042;border-radius:8px;background:var(--card)}
+.winstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.winstats div{background:color-mix(in srgb,var(--accent) 10%,var(--card));border-radius:14px;padding:8px;text-align:center}
+.winstats b{display:block;font-size:22px;font-variant-numeric:tabular-nums}.winstats span{font-size:12px;color:var(--muted)}
+.prog{display:flex;gap:6px;align-items:center;margin-top:10px;font-size:13px;color:var(--muted);font-weight:700}
+.prog i{width:12px;height:12px;border-radius:50%;border:2px solid var(--accent)}.prog i.f{background:var(--accent)}
+.busy{margin-top:10px;font-weight:700;color:var(--accent)}
+.sky{position:fixed;inset:0;z-index:15;pointer-events:none;overflow:hidden}
+.ss{position:absolute;left:-18vw;top:var(--y);width:16vw;min-width:110px;max-width:260px;height:4px;transform:rotate(var(--a)) translateX(0);transform-origin:right center;
+  background:linear-gradient(90deg,transparent,#f3c96b88 55%,#fff1b8);border-radius:2px;opacity:0;animation:shoot var(--t) ease-out var(--d) forwards;filter:drop-shadow(0 0 6px #ffd86a)}
+.ss::after{content:"";position:absolute;right:-9px;top:50%;width:calc(16px * var(--s,1));height:calc(16px * var(--s,1));transform:translateY(-50%);background:radial-gradient(circle,#fff9e0 0 30%,#f7c948 60%,#e0a81e);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}
+@keyframes shoot{0%{opacity:0;transform:rotate(var(--a)) translateX(0)}6%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateX(calc(130vw + 40vh))}}
+.pf{position:absolute;left:var(--x);top:var(--y);width:calc(10px * var(--s,1));height:calc(10px * var(--s,1));background:#f7c948;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);opacity:0;animation:pf 1.1s ease-out var(--d) forwards;filter:drop-shadow(0 0 4px #fff1b8)}
+@keyframes pf{0%{opacity:0;transform:scale(0) rotate(0)}30%{opacity:1;transform:scale(1.3) rotate(25deg)}100%{opacity:0;transform:scale(.2) rotate(60deg) translateY(14px)}}
+@media(prefers-reduced-motion:reduce){.sky{display:none}}
+</style>
+</head>
+<body data-skin="wisteria">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="g-vortex" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="24" y2="24"><stop offset="0" stop-color="#B47BCE"/><stop offset="1" stop-color="#6E2F8C"/></linearGradient><linearGradient id="g-atom" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="24" y2="24"><stop offset="0" stop-color="#F48FB8"/><stop offset="1" stop-color="#C2185B"/></linearGradient><linearGradient id="g-comet" gradientUnits="userSpaceOnUse" x1="4" y1="4" x2="20" y2="20"><stop offset="0" stop-color="#4A84C4"/><stop offset="1" stop-color="#12284A"/></linearGradient><linearGradient id="g-crescent" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="24" y2="24"><stop offset="0" stop-color="#F4F0FA"/><stop offset="1" stop-color="#8F86A6"/></linearGradient><symbol id="s-spark" viewBox="0 0 24 24"><path d="M12 1C12.7 7.8 16.2 11.3 23 12 16.2 12.7 12.7 16.2 12 23 11.3 16.2 7.8 12.7 1 12 7.8 11.3 11.3 7.8 12 1Z" fill="currentColor"/></symbol><symbol id="s-vortex" viewBox="0 0 24 24"><path d="M21.33 6.17 L21.11 5.87 L20.85 5.60 L20.55 5.34 L20.22 5.11 L19.86 4.91 L19.47 4.73 L19.06 4.58 L18.63 4.45 L18.17 4.35 L17.70 4.27 L17.21 4.22 L16.71 4.20 L16.20 4.20 L15.68 4.23 L15.16 4.29 L14.63 4.36 L14.10 4.46 L13.56 4.59 L13.03 4.73 L12.50 4.90 L11.98 5.08 L11.46 5.29 L10.95 5.51 L10.45 5.75 L9.96 6.00 L9.49 6.27 L9.02 6.55 L8.57 6.84 L8.14 7.15 L7.73 7.46 L7.33 7.79 L6.95 8.12 L6.59 8.46 L6.26 8.81 L5.94 9.17 L5.64 9.53 L5.42 9.93 L5.23 10.33 L5.06 10.72 L4.93 11.12 L4.81 11.52 L4.73 11.91 L4.68 12.29 L4.65 12.67 L4.66 13.05 L4.70 13.42 L4.77 13.77 L4.87 14.11 L5.01 14.44 L5.17 14.74 L5.37 15.02 L5.59 15.28 L5.83 15.50 L6.08 15.70 L6.36 15.86 L6.64 16.00 L6.93 16.11 L7.22 16.19 L7.52 16.25 L7.82 16.29 L8.12 16.30 L8.41 16.30 L8.71 16.27 L9.00 16.23 L9.29 16.18 L9.57 16.11 L9.85 16.03 L10.13 15.93 L10.39 15.82 L10.65 15.70 L10.90 15.58 L11.14 15.44 L11.37 15.29 L11.59 15.14 L11.80 14.98 L12.00 14.82 L12.18 14.65 L12.35 14.48 L12.51 14.31 L12.65 14.13 L12.78 13.96 L12.89 13.78 L12.99 13.61 L13.06 13.44 L13.13 13.28 L13.17 13.12 L13.20 12.96 L13.20 12.82 L13.19 12.68 L13.15 12.56 L13.15 12.56 L13.07 12.66 L13.00 12.75 L12.92 12.85 L12.83 12.95 L12.74 13.05 L12.63 13.16 L12.52 13.26 L12.39 13.37 L12.25 13.47 L12.11 13.58 L11.95 13.68 L11.78 13.78 L11.61 13.88 L11.42 13.98 L11.23 14.07 L11.03 14.16 L10.82 14.24 L10.61 14.31 L10.40 14.38 L10.18 14.43 L9.96 14.48 L9.73 14.52 L9.51 14.55 L9.30 14.57 L9.08 14.57 L8.87 14.57 L8.67 14.55 L8.48 14.52 L8.30 14.49 L8.13 14.44 L7.97 14.38 L7.83 14.31 L7.70 14.24 L7.60 14.16 L7.51 14.08 L7.43 14.00 L7.37 13.91 L7.32 13.82 L7.29 13.73 L7.26 13.64 L7.24 13.54 L7.23 13.43 L7.23 13.32 L7.23 13.19 L7.25 13.05 L7.28 12.89 L7.33 12.72 L7.39 12.53 L7.47 12.33 L7.57 12.11 L7.68 11.89 L7.82 11.65 L7.98 11.41 L8.16 11.15 L8.31 10.86 L8.49 10.55 L8.69 10.24 L8.91 9.93 L9.16 9.61 L9.43 9.29 L9.72 8.98 L10.04 8.66 L10.37 8.35 L10.72 8.05 L11.09 7.75 L11.48 7.46 L11.88 7.19 L12.29 6.92 L12.71 6.67 L13.15 6.43 L13.59 6.21 L14.04 6.01 L14.49 5.82 L14.95 5.66 L15.41 5.51 L15.87 5.38 L16.33 5.28 L16.78 5.20 L17.23 5.14 L17.67 5.10 L18.10 5.09 L18.52 5.11 L18.93 5.14 L19.33 5.21 L19.71 5.30 L20.07 5.41 L20.42 5.56 L20.75 5.73 L21.05 5.93 L21.33 6.17Z" fill="url(#g-vortex)"/><path d="M2.67 17.83 L2.89 18.13 L3.15 18.40 L3.45 18.66 L3.78 18.89 L4.14 19.09 L4.53 19.27 L4.94 19.42 L5.37 19.55 L5.83 19.65 L6.30 19.73 L6.79 19.78 L7.29 19.80 L7.80 19.80 L8.32 19.77 L8.84 19.71 L9.37 19.64 L9.90 19.54 L10.44 19.41 L10.97 19.27 L11.50 19.10 L12.02 18.92 L12.54 18.71 L13.05 18.49 L13.55 18.25 L14.04 18.00 L14.51 17.73 L14.98 17.45 L15.43 17.16 L15.86 16.85 L16.27 16.54 L16.67 16.21 L17.05 15.88 L17.41 15.54 L17.74 15.19 L18.06 14.83 L18.36 14.47 L18.58 14.07 L18.77 13.67 L18.94 13.28 L19.07 12.88 L19.19 12.48 L19.27 12.09 L19.32 11.71 L19.35 11.33 L19.34 10.95 L19.30 10.58 L19.23 10.23 L19.13 9.89 L18.99 9.56 L18.83 9.26 L18.63 8.98 L18.41 8.72 L18.17 8.50 L17.92 8.30 L17.64 8.14 L17.36 8.00 L17.07 7.89 L16.78 7.81 L16.48 7.75 L16.18 7.71 L15.88 7.70 L15.59 7.70 L15.29 7.73 L15.00 7.77 L14.71 7.82 L14.43 7.89 L14.15 7.97 L13.87 8.07 L13.61 8.18 L13.35 8.30 L13.10 8.42 L12.86 8.56 L12.63 8.71 L12.41 8.86 L12.20 9.02 L12.00 9.18 L11.82 9.35 L11.65 9.52 L11.49 9.69 L11.35 9.87 L11.22 10.04 L11.11 10.22 L11.01 10.39 L10.94 10.56 L10.87 10.72 L10.83 10.88 L10.80 11.04 L10.80 11.18 L10.81 11.32 L10.85 11.44 L10.85 11.44 L10.93 11.34 L11.00 11.25 L11.08 11.15 L11.17 11.05 L11.26 10.95 L11.37 10.84 L11.48 10.74 L11.61 10.63 L11.75 10.53 L11.89 10.42 L12.05 10.32 L12.22 10.22 L12.39 10.12 L12.58 10.02 L12.77 9.93 L12.97 9.84 L13.18 9.76 L13.39 9.69 L13.60 9.62 L13.82 9.57 L14.04 9.52 L14.27 9.48 L14.49 9.45 L14.70 9.43 L14.92 9.43 L15.13 9.43 L15.33 9.45 L15.52 9.48 L15.70 9.51 L15.87 9.56 L16.03 9.62 L16.17 9.69 L16.30 9.76 L16.40 9.84 L16.49 9.92 L16.57 10.00 L16.63 10.09 L16.68 10.18 L16.71 10.27 L16.74 10.36 L16.76 10.46 L16.77 10.57 L16.77 10.68 L16.77 10.81 L16.75 10.95 L16.72 11.11 L16.67 11.28 L16.61 11.47 L16.53 11.67 L16.43 11.89 L16.32 12.11 L16.18 12.35 L16.02 12.59 L15.84 12.85 L15.69 13.14 L15.51 13.45 L15.31 13.76 L15.09 14.07 L14.84 14.39 L14.57 14.71 L14.28 15.02 L13.96 15.34 L13.63 15.65 L13.28 15.95 L12.91 16.25 L12.52 16.54 L12.12 16.81 L11.71 17.08 L11.29 17.33 L10.85 17.57 L10.41 17.79 L9.96 17.99 L9.51 18.18 L9.05 18.34 L8.59 18.49 L8.13 18.62 L7.67 18.72 L7.22 18.80 L6.77 18.86 L6.33 18.90 L5.90 18.91 L5.48 18.89 L5.07 18.86 L4.67 18.79 L4.29 18.70 L3.93 18.59 L3.58 18.44 L3.25 18.27 L2.95 18.07 L2.67 17.83Z" fill="url(#g-vortex)"/></symbol><radialGradient id="g-vortex-logo" gradientUnits="userSpaceOnUse" cx="12" cy="12" r="9.5"><stop offset="0" stop-color="#F2A65E"/><stop offset=".38" stop-color="#B0507E"/><stop offset=".7" stop-color="#5A2378"/><stop offset="1" stop-color="#2A1650"/></radialGradient><symbol id="s-vortex-logo" viewBox="0 0 24 24"><path d="M21.33 6.17 L21.11 5.87 L20.85 5.60 L20.55 5.34 L20.22 5.11 L19.86 4.91 L19.47 4.73 L19.06 4.58 L18.63 4.45 L18.17 4.35 L17.70 4.27 L17.21 4.22 L16.71 4.20 L16.20 4.20 L15.68 4.23 L15.16 4.29 L14.63 4.36 L14.10 4.46 L13.56 4.59 L13.03 4.73 L12.50 4.90 L11.98 5.08 L11.46 5.29 L10.95 5.51 L10.45 5.75 L9.96 6.00 L9.49 6.27 L9.02 6.55 L8.57 6.84 L8.14 7.15 L7.73 7.46 L7.33 7.79 L6.95 8.12 L6.59 8.46 L6.26 8.81 L5.94 9.17 L5.64 9.53 L5.42 9.93 L5.23 10.33 L5.06 10.72 L4.93 11.12 L4.81 11.52 L4.73 11.91 L4.68 12.29 L4.65 12.67 L4.66 13.05 L4.70 13.42 L4.77 13.77 L4.87 14.11 L5.01 14.44 L5.17 14.74 L5.37 15.02 L5.59 15.28 L5.83 15.50 L6.08 15.70 L6.36 15.86 L6.64 16.00 L6.93 16.11 L7.22 16.19 L7.52 16.25 L7.82 16.29 L8.12 16.30 L8.41 16.30 L8.71 16.27 L9.00 16.23 L9.29 16.18 L9.57 16.11 L9.85 16.03 L10.13 15.93 L10.39 15.82 L10.65 15.70 L10.90 15.58 L11.14 15.44 L11.37 15.29 L11.59 15.14 L11.80 14.98 L12.00 14.82 L12.18 14.65 L12.35 14.48 L12.51 14.31 L12.65 14.13 L12.78 13.96 L12.89 13.78 L12.99 13.61 L13.06 13.44 L13.13 13.28 L13.17 13.12 L13.20 12.96 L13.20 12.82 L13.19 12.68 L13.15 12.56 L13.15 12.56 L13.07 12.66 L13.00 12.75 L12.92 12.85 L12.83 12.95 L12.74 13.05 L12.63 13.16 L12.52 13.26 L12.39 13.37 L12.25 13.47 L12.11 13.58 L11.95 13.68 L11.78 13.78 L11.61 13.88 L11.42 13.98 L11.23 14.07 L11.03 14.16 L10.82 14.24 L10.61 14.31 L10.40 14.38 L10.18 14.43 L9.96 14.48 L9.73 14.52 L9.51 14.55 L9.30 14.57 L9.08 14.57 L8.87 14.57 L8.67 14.55 L8.48 14.52 L8.30 14.49 L8.13 14.44 L7.97 14.38 L7.83 14.31 L7.70 14.24 L7.60 14.16 L7.51 14.08 L7.43 14.00 L7.37 13.91 L7.32 13.82 L7.29 13.73 L7.26 13.64 L7.24 13.54 L7.23 13.43 L7.23 13.32 L7.23 13.19 L7.25 13.05 L7.28 12.89 L7.33 12.72 L7.39 12.53 L7.47 12.33 L7.57 12.11 L7.68 11.89 L7.82 11.65 L7.98 11.41 L8.16 11.15 L8.31 10.86 L8.49 10.55 L8.69 10.24 L8.91 9.93 L9.16 9.61 L9.43 9.29 L9.72 8.98 L10.04 8.66 L10.37 8.35 L10.72 8.05 L11.09 7.75 L11.48 7.46 L11.88 7.19 L12.29 6.92 L12.71 6.67 L13.15 6.43 L13.59 6.21 L14.04 6.01 L14.49 5.82 L14.95 5.66 L15.41 5.51 L15.87 5.38 L16.33 5.28 L16.78 5.20 L17.23 5.14 L17.67 5.10 L18.10 5.09 L18.52 5.11 L18.93 5.14 L19.33 5.21 L19.71 5.30 L20.07 5.41 L20.42 5.56 L20.75 5.73 L21.05 5.93 L21.33 6.17Z" fill="url(#g-vortex-logo)"/><path d="M2.67 17.83 L2.89 18.13 L3.15 18.40 L3.45 18.66 L3.78 18.89 L4.14 19.09 L4.53 19.27 L4.94 19.42 L5.37 19.55 L5.83 19.65 L6.30 19.73 L6.79 19.78 L7.29 19.80 L7.80 19.80 L8.32 19.77 L8.84 19.71 L9.37 19.64 L9.90 19.54 L10.44 19.41 L10.97 19.27 L11.50 19.10 L12.02 18.92 L12.54 18.71 L13.05 18.49 L13.55 18.25 L14.04 18.00 L14.51 17.73 L14.98 17.45 L15.43 17.16 L15.86 16.85 L16.27 16.54 L16.67 16.21 L17.05 15.88 L17.41 15.54 L17.74 15.19 L18.06 14.83 L18.36 14.47 L18.58 14.07 L18.77 13.67 L18.94 13.28 L19.07 12.88 L19.19 12.48 L19.27 12.09 L19.32 11.71 L19.35 11.33 L19.34 10.95 L19.30 10.58 L19.23 10.23 L19.13 9.89 L18.99 9.56 L18.83 9.26 L18.63 8.98 L18.41 8.72 L18.17 8.50 L17.92 8.30 L17.64 8.14 L17.36 8.00 L17.07 7.89 L16.78 7.81 L16.48 7.75 L16.18 7.71 L15.88 7.70 L15.59 7.70 L15.29 7.73 L15.00 7.77 L14.71 7.82 L14.43 7.89 L14.15 7.97 L13.87 8.07 L13.61 8.18 L13.35 8.30 L13.10 8.42 L12.86 8.56 L12.63 8.71 L12.41 8.86 L12.20 9.02 L12.00 9.18 L11.82 9.35 L11.65 9.52 L11.49 9.69 L11.35 9.87 L11.22 10.04 L11.11 10.22 L11.01 10.39 L10.94 10.56 L10.87 10.72 L10.83 10.88 L10.80 11.04 L10.80 11.18 L10.81 11.32 L10.85 11.44 L10.85 11.44 L10.93 11.34 L11.00 11.25 L11.08 11.15 L11.17 11.05 L11.26 10.95 L11.37 10.84 L11.48 10.74 L11.61 10.63 L11.75 10.53 L11.89 10.42 L12.05 10.32 L12.22 10.22 L12.39 10.12 L12.58 10.02 L12.77 9.93 L12.97 9.84 L13.18 9.76 L13.39 9.69 L13.60 9.62 L13.82 9.57 L14.04 9.52 L14.27 9.48 L14.49 9.45 L14.70 9.43 L14.92 9.43 L15.13 9.43 L15.33 9.45 L15.52 9.48 L15.70 9.51 L15.87 9.56 L16.03 9.62 L16.17 9.69 L16.30 9.76 L16.40 9.84 L16.49 9.92 L16.57 10.00 L16.63 10.09 L16.68 10.18 L16.71 10.27 L16.74 10.36 L16.76 10.46 L16.77 10.57 L16.77 10.68 L16.77 10.81 L16.75 10.95 L16.72 11.11 L16.67 11.28 L16.61 11.47 L16.53 11.67 L16.43 11.89 L16.32 12.11 L16.18 12.35 L16.02 12.59 L15.84 12.85 L15.69 13.14 L15.51 13.45 L15.31 13.76 L15.09 14.07 L14.84 14.39 L14.57 14.71 L14.28 15.02 L13.96 15.34 L13.63 15.65 L13.28 15.95 L12.91 16.25 L12.52 16.54 L12.12 16.81 L11.71 17.08 L11.29 17.33 L10.85 17.57 L10.41 17.79 L9.96 17.99 L9.51 18.18 L9.05 18.34 L8.59 18.49 L8.13 18.62 L7.67 18.72 L7.22 18.80 L6.77 18.86 L6.33 18.90 L5.90 18.91 L5.48 18.89 L5.07 18.86 L4.67 18.79 L4.29 18.70 L3.93 18.59 L3.58 18.44 L3.25 18.27 L2.95 18.07 L2.67 17.83Z" fill="url(#g-vortex-logo)"/></symbol><symbol id="s-atom" viewBox="0 0 24 24"><path d="M20.21 5.58 L20.28 5.67 L20.33 5.78 L20.37 5.91 L20.39 6.06 L20.40 6.23 L20.38 6.43 L20.33 6.64 L20.27 6.88 L20.18 7.13 L20.06 7.40 L19.92 7.68 L19.76 7.97 L19.57 8.28 L19.37 8.59 L19.14 8.91 L18.88 9.24 L18.61 9.58 L18.32 9.93 L18.01 10.28 L17.68 10.63 L17.34 10.98 L16.97 11.34 L16.60 11.69 L16.21 12.05 L15.81 12.40 L15.39 12.75 L14.97 13.10 L14.53 13.44 L14.09 13.78 L13.64 14.10 L13.19 14.43 L12.73 14.74 L12.28 15.04 L11.81 15.33 L11.35 15.62 L10.90 15.89 L10.44 16.14 L9.99 16.39 L9.54 16.61 L9.11 16.83 L8.68 17.03 L8.26 17.21 L7.85 17.37 L7.46 17.52 L7.08 17.65 L6.71 17.76 L6.37 17.86 L6.04 17.93 L5.74 17.99 L5.46 18.03 L5.21 18.05 L4.98 18.05 L4.79 18.04 L4.64 18.02 L4.51 17.99 L4.43 17.96 L4.39 17.93 L4.38 17.91 L4.39 17.91 L4.41 17.93 L4.44 17.94 L4.45 17.95 L4.45 17.94 L4.45 17.90 L4.45 17.82 L4.46 17.70 L4.49 17.56 L4.54 17.38 L4.61 17.17 L4.70 16.95 L4.82 16.70 L4.95 16.43 L5.11 16.14 L5.29 15.84 L5.50 15.53 L5.72 15.20 L5.96 14.87 L6.22 14.52 L6.50 14.17 L6.80 13.81 L7.12 13.44 L7.45 13.08 L7.79 12.70 L8.15 12.33 L8.53 11.96 L8.91 11.59 L9.30 11.21 L9.71 10.85 L10.12 10.48 L10.53 10.12 L10.96 9.77 L11.39 9.43 L11.82 9.09 L12.25 8.76 L12.69 8.45 L13.12 8.14 L13.55 7.85 L13.98 7.56 L14.41 7.30 L14.82 7.04 L15.24 6.80 L15.64 6.58 L16.04 6.38 L16.42 6.19 L16.79 6.02 L17.15 5.86 L17.50 5.73 L17.83 5.61 L18.15 5.51 L18.44 5.44 L18.72 5.38 L18.98 5.34 L19.21 5.31 L19.43 5.31 L19.62 5.32 L19.78 5.35 L19.92 5.39 L20.04 5.45 L20.13 5.51 L20.21 5.58Z M20.81 5.12 L20.65 4.94 L20.47 4.79 L20.26 4.66 L20.02 4.56 L19.77 4.49 L19.51 4.43 L19.22 4.41 L18.92 4.40 L18.60 4.41 L18.27 4.45 L17.92 4.50 L17.55 4.57 L17.17 4.67 L16.78 4.78 L16.37 4.90 L15.95 5.05 L15.52 5.21 L15.08 5.39 L14.63 5.59 L14.17 5.80 L13.70 6.03 L13.23 6.28 L12.75 6.53 L12.28 6.80 L11.79 7.09 L11.31 7.38 L10.83 7.69 L10.35 8.01 L9.87 8.34 L9.40 8.67 L8.93 9.02 L8.47 9.37 L8.02 9.73 L7.58 10.09 L7.14 10.46 L6.72 10.83 L6.31 11.21 L5.92 11.58 L5.53 11.96 L5.17 12.34 L4.82 12.71 L4.48 13.09 L4.17 13.46 L3.87 13.83 L3.60 14.20 L3.34 14.56 L3.10 14.92 L2.89 15.27 L2.69 15.62 L2.52 15.97 L2.38 16.31 L2.26 16.66 L2.16 17.00 L2.09 17.34 L2.06 17.68 L2.06 18.03 L2.10 18.38 L2.20 18.73 L2.35 19.06 L2.56 19.37 L2.82 19.64 L3.12 19.85 L3.43 20.02 L3.76 20.13 L4.10 20.20 L4.43 20.23 L4.77 20.24 L5.12 20.21 L5.47 20.16 L5.83 20.09 L6.20 20.00 L6.57 19.89 L6.96 19.75 L7.36 19.60 L7.76 19.43 L8.17 19.24 L8.60 19.04 L9.03 18.82 L9.46 18.58 L9.90 18.33 L10.35 18.06 L10.80 17.78 L11.25 17.48 L11.71 17.17 L12.17 16.85 L12.62 16.52 L13.08 16.18 L13.53 15.82 L13.98 15.46 L14.42 15.10 L14.86 14.72 L15.29 14.34 L15.71 13.96 L16.12 13.57 L16.53 13.18 L16.92 12.79 L17.30 12.40 L17.66 12.01 L18.01 11.62 L18.35 11.23 L18.67 10.84 L18.97 10.46 L19.26 10.09 L19.53 9.72 L19.77 9.36 L20.00 9.01 L20.21 8.66 L20.40 8.33 L20.57 8.00 L20.71 7.69 L20.83 7.38 L20.94 7.09 L21.01 6.81 L21.07 6.53 L21.10 6.27 L21.10 6.02 L21.08 5.77 L21.02 5.54 L20.93 5.32 L20.81 5.12Z" fill="url(#g-atom)" fill-rule="evenodd"/><path d="M19.59 17.93 L19.60 17.90 L19.60 17.89 L19.59 17.89 L19.55 17.90 L19.47 17.92 L19.36 17.93 L19.21 17.94 L19.02 17.94 L18.81 17.92 L18.56 17.88 L18.29 17.83 L18.00 17.77 L17.69 17.68 L17.35 17.58 L17.00 17.46 L16.63 17.32 L16.24 17.17 L15.84 16.99 L15.43 16.81 L15.01 16.60 L14.58 16.39 L14.14 16.16 L13.70 15.91 L13.25 15.65 L12.80 15.38 L12.35 15.10 L11.89 14.81 L11.44 14.51 L10.98 14.19 L10.53 13.88 L10.09 13.55 L9.65 13.22 L9.22 12.88 L8.80 12.54 L8.39 12.19 L7.98 11.85 L7.59 11.50 L7.22 11.15 L6.85 10.80 L6.51 10.46 L6.18 10.12 L5.86 9.78 L5.57 9.44 L5.29 9.12 L5.03 8.80 L4.80 8.48 L4.58 8.18 L4.39 7.89 L4.22 7.61 L4.07 7.34 L3.95 7.08 L3.85 6.84 L3.77 6.62 L3.71 6.41 L3.68 6.23 L3.67 6.06 L3.67 5.91 L3.70 5.79 L3.73 5.68 L3.79 5.58 L3.86 5.50 L3.95 5.42 L4.06 5.35 L4.20 5.29 L4.37 5.25 L4.57 5.22 L4.79 5.21 L5.03 5.22 L5.30 5.25 L5.58 5.29 L5.89 5.36 L6.21 5.45 L6.55 5.55 L6.91 5.68 L7.28 5.82 L7.66 5.99 L8.06 6.17 L8.46 6.37 L8.87 6.59 L9.29 6.82 L9.72 7.07 L10.15 7.33 L10.59 7.61 L11.03 7.91 L11.47 8.21 L11.91 8.53 L12.35 8.86 L12.78 9.19 L13.22 9.54 L13.64 9.90 L14.07 10.26 L14.48 10.62 L14.88 11.00 L15.28 11.37 L15.66 11.75 L16.04 12.13 L16.40 12.51 L16.74 12.89 L17.07 13.27 L17.38 13.64 L17.68 14.01 L17.96 14.37 L18.22 14.73 L18.45 15.07 L18.67 15.41 L18.87 15.74 L19.04 16.05 L19.20 16.34 L19.32 16.62 L19.43 16.89 L19.51 17.13 L19.57 17.34 L19.61 17.53 L19.62 17.69 L19.63 17.81 L19.61 17.90 L19.60 17.95 L19.58 17.96 L19.58 17.95 L19.59 17.93Z M21.44 19.37 L21.63 19.06 L21.77 18.72 L21.85 18.37 L21.88 18.03 L21.87 17.69 L21.82 17.35 L21.74 17.02 L21.63 16.69 L21.50 16.36 L21.34 16.03 L21.16 15.70 L20.96 15.36 L20.74 15.01 L20.50 14.67 L20.24 14.32 L19.95 13.96 L19.65 13.60 L19.33 13.24 L19.00 12.87 L18.65 12.50 L18.28 12.14 L17.89 11.77 L17.50 11.40 L17.09 11.03 L16.67 10.67 L16.23 10.30 L15.79 9.95 L15.34 9.59 L14.88 9.24 L14.42 8.90 L13.95 8.57 L13.48 8.24 L13.00 7.93 L12.53 7.62 L12.05 7.32 L11.58 7.04 L11.10 6.77 L10.64 6.51 L10.17 6.26 L9.72 6.03 L9.26 5.81 L8.82 5.61 L8.39 5.42 L7.97 5.25 L7.56 5.10 L7.16 4.96 L6.78 4.84 L6.41 4.74 L6.05 4.66 L5.71 4.59 L5.38 4.54 L5.07 4.52 L4.78 4.51 L4.50 4.52 L4.24 4.56 L3.99 4.62 L3.76 4.70 L3.55 4.81 L3.36 4.95 L3.19 5.12 L3.06 5.31 L2.95 5.53 L2.88 5.77 L2.84 6.01 L2.83 6.27 L2.84 6.55 L2.88 6.83 L2.95 7.12 L3.04 7.43 L3.16 7.75 L3.29 8.07 L3.45 8.41 L3.63 8.76 L3.83 9.11 L4.06 9.48 L4.30 9.85 L4.56 10.23 L4.85 10.61 L5.15 11.00 L5.46 11.40 L5.80 11.79 L6.15 12.19 L6.51 12.59 L6.89 12.99 L7.28 13.39 L7.69 13.78 L8.10 14.18 L8.53 14.57 L8.96 14.95 L9.40 15.33 L9.85 15.70 L10.30 16.06 L10.76 16.41 L11.22 16.75 L11.68 17.08 L12.14 17.40 L12.61 17.71 L13.07 18.00 L13.52 18.28 L13.98 18.55 L14.43 18.80 L14.87 19.03 L15.31 19.25 L15.74 19.44 L16.17 19.62 L16.58 19.78 L16.98 19.93 L17.38 20.05 L17.77 20.15 L18.14 20.23 L18.51 20.29 L18.87 20.33 L19.23 20.34 L19.58 20.32 L19.92 20.27 L20.26 20.19 L20.58 20.06 L20.90 19.88 L21.19 19.65 L21.44 19.37Z" fill="url(#g-atom)" fill-rule="evenodd"/><circle cx="5.6" cy="13.6" r="1.8" fill="url(#g-atom)"/></symbol><symbol id="s-comet" viewBox="0 0 24 24"><defs><clipPath id="planet-c"><rect x="-4" y="12" width="32" height="14"/></clipPath><mask id="planet-m" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><g transform="rotate(-22 12 12)"><path fill="#000" fill-rule="evenodd" d="M-0.40000000000000036 12a12.4 4.6 0 1 0 24.8 0a12.4 4.6 0 1 0 -24.8 0ZM2.5 11.5a9.5 1.9 0 1 0 19.0 0a9.5 1.9 0 1 0 -19.0 0Z" clip-path="url(#planet-c)"/></g></mask></defs><g transform="rotate(-22 12 12)" fill="url(#g-comet)"><path fill-rule="evenodd" d="M0.40000000000000036 12a11.6 3.8 0 1 0 23.2 0a11.6 3.8 0 1 0 -23.2 0ZM1.9000000000000004 11.5a10.1 2.5 0 1 0 20.2 0a10.1 2.5 0 1 0 -20.2 0Z"/></g><circle cx="12" cy="12" r="6.9" fill="url(#g-comet)" mask="url(#planet-m)"/><g transform="rotate(-22 12 12)" fill="url(#g-comet)"><g clip-path="url(#planet-c)"><path fill-rule="evenodd" d="M0.40000000000000036 12a11.6 3.8 0 1 0 23.2 0a11.6 3.8 0 1 0 -23.2 0ZM1.9000000000000004 11.5a10.1 2.5 0 1 0 20.2 0a10.1 2.5 0 1 0 -20.2 0Z"/></g></g></symbol><symbol id="s-crescent" viewBox="0 0 24 24"><path d="M10.40 2.85A9.8 9.8 0 1 0 21.00 14.57A7.9 7.9 0 0 1 10.40 2.85Z" fill="url(#g-crescent)"/></symbol></defs></svg>
+<main>
+  <div class="top">
+    <div class="logo"><span class="wordmark"><span class="byline">WayMade</span><h1 aria-label="Nova"><span aria-hidden="true">n<svg class="nova-o" viewBox="0 0 24 24"><use href="#s-vortex-logo"/></svg>va</span></h1></span></div>
+      </div>
+  <div class="sub"><span id="tierLbl">Level 1</span><span class="lives" id="lives" role="img" aria-label="Tries left"></span></div>
+  <div class="board" id="board" role="grid" aria-label="Puzzle board"></div>
+  <div class="controls">
+    <div class="tips" id="tips"><p class="how">Tap for <b>✕</b>. Press and hold to place your mark. Right ones lock in. Three tries per board.</p><button class="tipx" id="tipsBtn" aria-label="Hide tips">Hide</button></div>
+    <div class="tools">
+      <button class="tool" id="undoBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>Undo</button>
+      <button class="tool" id="autoBtn" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/><circle cx="12" cy="12" r="10"/></svg>Auto ✕</button>
+      <button class="tool" id="hintBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>Hint</button>
+      <button class="tool" id="helpBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4.5"/><path d="M12 18h.01"/></svg>How</button>
+      <button class="tool" id="menuBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 0 18c1.3 0 2-1 2-2 0-1.5-1.2-1.8-1.2-3s1-2 2.2-2H17a4 4 0 0 0 4-4c0-3.9-4-7-9-7z"/><circle cx="7.5" cy="11" r="1.2" fill="currentColor"/><circle cx="10.5" cy="7" r="1.2" fill="currentColor"/><circle cx="15.5" cy="7.5" r="1.2" fill="currentColor"/></svg>Settings</button>
+      <button class="tool" id="newBtn2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg>New</button>
+    </div>
+  </div>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- first-run intro: half sheet, board visible above -->
+<div class="overlay" id="intro" role="dialog" aria-modal="true" aria-labelledby="introTitle" hidden>
+  <div class="sheet"><div class="grab"></div>
+    <h2 id="introTitle">Pick your mark</h2>
+    <div class="syms" id="introSyms" role="radiogroup" aria-label="Pick your mark"></div>
+    <h3>How to play</h3>
+    <div class="rulesV" id="rulesV" aria-label="How to play"></div>
+    <p style="margin-top:10px;font-size:14px">Tap a cell to cross it out. Press and hold to place your mark, and watch it fill in. Correct ones lock in. A wrong one turns into an orange ✕ and costs a chance. You get three per board.</p>
+    <div class="btns"><button class="btn ghost" id="introSettings">Level</button><button class="btn" id="introPlay">Play</button></div>
+  </div>
+</div>
+
+<!-- settings: full sheet -->
+<div class="overlay full" id="start" role="dialog" aria-modal="true" aria-labelledby="startTitle" hidden>
+  <div class="sheet">
+    <h2 id="startTitle">Settings</h2>
+    <h3>Pick your mark</h3>
+    <div class="syms" id="symOpts" role="radiogroup" aria-label="Pick your mark"></div>
+    <h3>Pick your level <span class="hintTxt" id="unlockTxt"></span></h3>
+    <div class="tiers" id="tierOpts" role="radiogroup" aria-label="Level"></div>
+    <div class="btns">
+      <button class="btn ghost" id="resumeBtn">Back to game</button>
+      <button class="btn" id="newBtn">Start new game</button>
+    </div>
+    <div class="busy" id="busy" hidden>Cutting the glass…</div>
+  </div>
+</div>
+
+<div class="overlay" id="lose" role="dialog" aria-modal="true" aria-labelledby="loseTitle" hidden>
+  <div class="sheet"><div class="grab"></div>
+    <h2 id="loseTitle">Out of tries</h2>
+    <p id="loseMsg">That one was tricky. Have another go!</p>
+    <div class="btns"><button class="btn" id="retryBtn">Try again</button></div>
+  </div>
+</div>
+
+<!-- win: half sheet -->
+<div class="overlay" id="win" role="dialog" aria-modal="true" aria-labelledby="winTitle" hidden>
+  <div class="sheet"><div class="grab"></div>
+    <h2 id="winTitle">Solved!</h2>
+    <p id="winMsg"></p>
+    <div class="winstats"><div><b id="wTime">0:00</b><span>Time</span></div><div><b id="wHints">0</b><span>Hints</span></div><div><b id="wBest">0:00</b><span>Best</span></div></div>
+    <div class="prog" id="prog"></div>
+    <div class="btns"><button class="btn ghost" id="againBtn">Settings</button><button class="btn" id="nextBtn">Next puzzle</button></div>
+  </div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const SYMS=[
+  {id:'vortex',name:'Vortex',skin:'wisteria',note:'Wisteria',sw:['#C9A0DC','#E8C8F0','#B8B8EE','#A98BD0']},
+  {id:'atom',name:'Atom',skin:'blush',note:'Blush',sw:['#FFC2D6','#FF9FBF','#FFD1B8','#E89AC7']},
+  {id:'comet',name:'Planet',skin:'denim',note:'Denim',sw:['#BFD8F2','#7FA7D9','#A9D6E5','#86B8B0']},
+  {id:'crescent',name:'Crescent',skin:'nocturne',note:'Nocturne',sw:['#1E1B24','#5B2A3A','#2F3A4A','#8A8796']}];
+const applySym=()=>{document.body.dataset.skin=(SYMS.find(x=>x.id===prefs.sym)||SYMS[0]).skin};
+const ico=id=>`<svg class="ico" aria-hidden="true"><use href="#s-${id}"/></svg>`;
+const symName=()=>(SYMS.find(x=>x.id===prefs.sym)||SYMS[0]).name;
+const TIERS=[
+  {id:'beginner',name:'Beginner',n:5,lv:[1],note:'5×5. Every move is a single.'},
+  {id:'easy',name:'Easy',n:6,lv:[1,2],note:'6×6. Mostly singles.'},
+  {id:'medium',name:'Medium',n:7,lv:[2],note:'7×7. Needs the line squeeze.'},
+  {id:'hard',name:'Hard',n:8,lv:[3],note:'8×8. One what-if to crack it.'},
+  {id:'expert',name:'Expert',n:9,lv:[3],note:'9×9. Needs a what-if and patience.'}];
+const UNLOCK_AFTER=2;
+const tierOf=id=>TIERS.find(t=>t.id===id)||TIERS[0];
+const unlocked=id=>{if(prefs.unlockAll)return true;const k=TIERS.findIndex(t=>t.id===id);return k===0||(prefs.solved[TIERS[k-1].id]||0)>=UNLOCK_AFTER};
+
+/* ---------- puzzle maths ---------- */
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function placement(n){ // one per row and column, rows adjacent must not be diagonal neighbours
+  for(let t=0;t<2000;t++){const p=shuf([...Array(n).keys()]);let ok=true;for(let r=1;r<n;r++)if(Math.abs(p[r]-p[r-1])<=1){ok=false;break}if(ok)return p}return null}
+function regions(n,q){ // grow n regions from the queen cells by random multi-source flood
+  const reg=Array(n*n).fill(-1);const front=[];
+  q.forEach((c,r)=>{reg[r*n+c]=r;front.push(r*n+c)});
+  let left=n*n-n;
+  while(left>0){
+    const i=front[Math.random()*front.length|0];const r=Math.floor(i/n),c=i%n;
+    const nb=shuf([[r-1,c],[r+1,c],[r,c-1],[r,c+1]].filter(([a,b])=>a>=0&&b>=0&&a<n&&b<n&&reg[a*n+b]<0));
+    if(!nb.length){front.splice(front.indexOf(i),1);if(!front.length)return null;continue}
+    const j=nb[0][0]*n+nb[0][1];reg[j]=reg[i];front.push(j);left--;
+  }
+  return reg;
+}
+function solve(n,reg,limit){ // count solutions up to limit
+  const cols=Array(n).fill(false),regs=Array(n).fill(false),cur=Array(n).fill(-1);let count=0;
+  const rec=r=>{if(count>=limit)return;if(r===n){count++;return}
+    for(let c=0;c<n;c++){const g=reg[r*n+c];if(cols[c]||regs[g])continue;if(r>0&&Math.abs(cur[r-1]-c)<=1)continue;
+      cols[c]=regs[g]=true;cur[r]=c;rec(r+1);cols[c]=regs[g]=false;cur[r]=-1}};
+  rec(0);return count;
+}
+function makePuzzle(n){
+  for(let t=0;t<200000;t++){const q=placement(n);if(!q)continue;const reg=regions(n,q);if(!reg)continue;
+    if(solve(n,reg,2)===1)return{reg,sol:q}}
+  return null;
+}
+function makeTier(tier){let best=null;for(let t=0;t<60;t++){const p=makePuzzle(tier.n);if(!p)continue;p.lv=grade(tier.n,p.reg);if(tier.lv.includes(p.lv))return p;if(!best||Math.abs(p.lv-tier.lv[0])<Math.abs(best.lv-tier.lv[0]))best=p}return best}
+
+/* Logic grader: returns the hardest technique a puzzle needs.
+   1 = singles only (a row/column/colour with one spot left)
+   2 = line squeeze (a colour confined to one row/column, or a row/column confined to one colour)
+   3 = needs a what-if (try a spot, propagate, hit a contradiction)
+   4 = beyond that */
+function grade(n,reg){
+  const N=n*n;
+  const peers=i=>{const r=Math.floor(i/n),c=i%n,g=reg[i],out=[];for(let j=0;j<N;j++){if(j===i)continue;const jr=Math.floor(j/n),jc=j%n;
+    if(jr===r||jc===c||reg[j]===g||(Math.abs(jr-r)<=1&&Math.abs(jc-c)<=1))out.push(j)}return out};
+  const P=[...Array(N).keys()].map(peers);
+  const groups=[];for(let k=0;k<n;k++){groups.push([...Array(n).keys()].map(c=>k*n+c));groups.push([...Array(n).keys()].map(r=>r*n+k));groups.push([...Array(N).keys()].filter(i=>reg[i]===k))}
+  const rowOf=i=>Math.floor(i/n),colOf=i=>i%n;
+  // state: cand[i] true = still possible; q[i] true = placed
+  function place(st,i){st.q[i]=true;for(const j of P[i])st.c[j]=false}
+  function contradiction(st){for(const g of groups){let any=false;for(const i of g)if(st.c[i]||st.q[i]){any=true;break}if(!any)return true}return false}
+  function singles(st){let did=false;for(const g of groups){if(g.some(i=>st.q[i]))continue;const cs=g.filter(i=>st.c[i]);if(cs.length===1){place(st,cs[0]);did=true}}return did}
+  function lines(st){let did=false;
+    for(let k=0;k<n;k++){const rg=groups[k*3+2];if(rg.some(i=>st.q[i]))continue;const cs=rg.filter(i=>st.c[i]);if(!cs.length)continue;
+      const rows=new Set(cs.map(rowOf)),cols=new Set(cs.map(colOf));
+      if(rows.size===1){const r=[...rows][0];for(let c=0;c<n;c++){const i=r*n+c;if(reg[i]!==k&&st.c[i]){st.c[i]=false;did=true}}}
+      if(cols.size===1){const c=[...cols][0];for(let r=0;r<n;r++){const i=r*n+c;if(reg[i]!==k&&st.c[i]){st.c[i]=false;did=true}}}}
+    for(let k=0;k<n;k++)for(const g of [groups[k*3],groups[k*3+1]]){if(g.some(i=>st.q[i]))continue;const cs=g.filter(i=>st.c[i]);if(!cs.length)continue;
+      const regs=new Set(cs.map(i=>reg[i]));if(regs.size===1){const R=[...regs][0];for(let i=0;i<N;i++)if(reg[i]===R&&st.c[i]&&!g.includes(i)){st.c[i]=false;did=true}}}
+    return did}
+  function propagate(st,maxLvl){let lvl=0;for(;;){if(singles(st)){lvl=Math.max(lvl,1);continue}if(maxLvl>=2&&lines(st)){lvl=Math.max(lvl,2);continue}break}return lvl}
+  const solved=st=>st.q.filter(Boolean).length===n;
+  const clone=st=>({c:st.c.slice(),q:st.q.slice()});
+  const st={c:Array(N).fill(true),q:Array(N).fill(false)};
+  let lvl=propagate(st,2);if(solved(st))return lvl||1;
+  // level 3: what-if eliminations
+  for(let guard=0;guard<N;guard++){let did=false;
+    for(let i=0;i<N;i++){if(!st.c[i]||st.q[i])continue;const t=clone(st);place(t,i);propagate(t,2);if(contradiction(t)){st.c[i]=false;did=true;propagate(st,2);if(solved(st))return 3}}
+    if(!did)break}
+  return solved(st)?3:4;
+}
+
+
+
+/* ---------- state ---------- */
+const KEY='wayfun-crowns-v2';
+const load=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let prefs=Object.assign({sym:'vortex',tier:'beginner',auto:true,best:{},solved:{},unlockAll:false,seen:false,tips:true},load(KEY+'-prefs')||{});
+if(!unlocked(prefs.tier))prefs.tier='beginner';
+const OLD_SYM={star:'vortex',heart:'atom',daisy:'comet',bolt:'crescent'};if(OLD_SYM[prefs.sym]){prefs.sym=OLD_SYM[prefs.sym];store(KEY+'-prefs',prefs)}
+if(!SYMS.some(x=>x.id===prefs.sym))prefs.sym='vortex';
+let S=load(KEY+'-game');
+if(S&&!(Array.isArray(S.reg)&&S.reg.length===S.n*S.n&&S.tier&&S.lives!=null))S=null;
+let sel=-1,hist=[],toastT=0,lastTap={i:-1,t:0},holdNudge=0;
+const HOLD_MS=450;
+const fmt=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
+const savePrefs=()=>store(KEY+'-prefs',prefs),saveGame=()=>store(KEY+'-game',S);
+const board=$('#board');let cells=[];
+const anyOpen=()=>!$('#intro').hidden||!$('#start').hidden||!$('#win').hidden||!$('#lose').hidden;
+function toast(msg,ms=2200){const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),ms)}
+
+function buildBoard(){
+  const n=S.n;board.style.setProperty('--n',n);board.style.gridTemplate=`repeat(${n},1fr)/repeat(${n},1fr)`;
+  board.innerHTML=[...Array(n*n)].map((_,i)=>`<button class="cell" data-i="${i}" role="gridcell" style="background:var(--r${S.reg[i]%9})"></button>`).join('');
+  cells=[...board.children];
+}
+const isRight=i=>S.sol[Math.floor(i/S.n)]===i%S.n;
+function conflicts(){
+  const n=S.n,bad=new Set(),rows={},cols={},regs={};
+  const marks=[];S.m.forEach((v,i)=>{if(v===2)marks.push(i)});
+  for(const i of marks){const r=Math.floor(i/n),c=i%n,g=S.reg[i];(rows[r]??=[]).push(i);(cols[c]??=[]).push(i);(regs[g]??=[]).push(i)}
+  for(const grp of [rows,cols,regs])for(const k in grp)if(grp[k].length>1)grp[k].forEach(i=>bad.add(i));
+  for(const i of marks)for(const j of marks)if(i<j){const dr=Math.abs(Math.floor(i/n)-Math.floor(j/n)),dc=Math.abs(i%n-j%n);if(dr<=1&&dc<=1){bad.add(i);bad.add(j)}}
+  return bad;
+}
+function render(){
+  if(!S)return;const n=S.n,bad=conflicts();let placed=0;
+  const full=S.m.filter(v=>v===2).length===n;
+  cells.forEach((c,i)=>{const v=S.m[i];if(v===2)placed++;
+    c.classList.toggle('err',bad.has(i));c.classList.toggle('sel',i===sel);
+    c.classList.toggle('lock',v===2);c.classList.toggle('wrong',v===3);
+    const k=v+prefs.sym;if(c.dataset.k!==k){c.dataset.k=k;c.innerHTML=v===2?`<span class="v">${ico(prefs.sym)}</span>`:v===1?`<span class="x">✕</span>`:v===3?`<span class="wx">✕</span>`:''}
+    c.setAttribute('aria-label',`Row ${Math.floor(i/n)+1}, column ${i%n+1}, colour ${S.reg[i]+1}${v===2?', '+symName()+', locked':v===1?', crossed out':v===3?', wrong guess':', empty'}`);
+    if(v===0||v===1)c.setAttribute('aria-description','Activate to cross out. Press and hold, or press Enter, to place your mark.');else c.removeAttribute('aria-description');
+  });
+  $('#tierLbl').textContent='Level '+(TIERS.indexOf(tierOf(S.tier))+1);
+  $('#lives').setAttribute('aria-label',`${S.lives} ${S.lives===1?'try':'tries'} left`);$('#lives').innerHTML=[0,1,2].map(j=>`<i class="${j<S.lives?'':'lost'}" aria-hidden="true"></i>`).join('');
+  $('#autoBtn').setAttribute('aria-pressed',prefs.auto);
+}
+const flash=(i,cls,ms)=>{const c=cells[i];c.classList.remove(cls);void c.offsetWidth;c.classList.add(cls);setTimeout(()=>c.classList.remove(cls),ms)};
+function snap(){hist.push({m:S.m.slice(),a:S.a.slice()});if(hist.length>300)hist.shift()}
+function after(){saveGame();render();
+  if(S.done)return;if(S.m.filter(v=>v===2).length===S.n)win();
+}
+function autoX(i,on){
+  const n=S.n,r=Math.floor(i/n),c=i%n,g=S.reg[i];
+  for(let j=0;j<n*n;j++){if(j===i)continue;const jr=Math.floor(j/n),jc=j%n;
+    if(jr===r||jc===c||S.reg[j]===g||(Math.abs(jr-r)<=1&&Math.abs(jc-c)<=1)){
+      if(on&&S.m[j]===0){S.m[j]=1;S.a[j]=1}else if(!on&&S.m[j]===1&&S.a[j]){
+        let still=false;for(let k=0;k<n*n;k++){if(k===j||S.m[k]!==2)continue;const kr=Math.floor(k/n),kc=k%n;
+          if(kr===jr||kc===jc||S.reg[k]===S.reg[j]||(Math.abs(kr-jr)<=1&&Math.abs(kc-jc)<=1)){still=true;break}}
+        if(!still){S.m[j]=0;S.a[j]=0}}}}
+}
+function setMark(i,v){ // v: 0 empty, 1 cross, 2 symbol
+  const was=S.m[i];if(was===v)return;snap();
+  if(was===2&&prefs.auto)autoX(i,false);
+  S.m[i]=v;S.a[i]=0;
+  if(v===2&&!isRight(i)){S.m[i]=3;S.lives--;render();implode(i);try{navigator.vibrate&&navigator.vibrate([10,40,10])}catch(e){}
+    if(S.lives<=0)setTimeout(lose,900);else toast(S.lives===1?'Not quite. Last try!':'Not quite. '+S.lives+' tries left',1600)}
+  else if(v===2){if(prefs.auto)autoX(i,true);render();flash(i,'pop',280);burst(i);toast('Locked in',900)}
+  else render();
+  after();
+}
+function tap(i){
+  if(!S||S.done)return;sel=i;
+  const v=S.m[i];
+  if(v===2){toast('That one is right and locked in',1200);render();return}
+  if(v===3){setMark(i,0);return}
+  // two quick taps used to place a mark; now they just toggle the ✕, so nudge people towards holding
+  const now=Date.now(),quick=lastTap.i===i&&now-lastTap.t<350;lastTap={i,t:now};
+  if(quick&&now-holdNudge>15000){holdNudge=now;toast('Press and hold to place your mark',1800)}
+  setMark(i,v===1?0:1);
+}
+function burst(i){ // a quick space-themed flourish when a mark locks in; each skin gets its own orbit
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const c=cells[i];if(!c)return;const sk=document.body.dataset.skin;
+  const rings=sk==='blush'?[[35,.42],[-35,.42]]:sk==='denim'?[[-22,.34]]:sk==='nocturne'?[[0,1]]:[[0,1]];
+  const n=sk==='nocturne'?5:6,off=Math.random()*60;
+  const fx=document.createElement('span');fx.className='fx';fx.setAttribute('aria-hidden','true');
+  fx.innerHTML=rings.map(([t,y])=>`<b style="--tilt:${t}deg;--sy:${y}"></b>`).join('')+
+    [...Array(n)].map((_,k)=>`<i style="--a:${(off+k*360/n).toFixed(0)}deg;--c:var(${k%2?'--fxB':'--fxA'});--dl:${(k%2?.04:0)}s"></i>`).join('');
+  c.classList.add('fxOn');c.appendChild(fx);
+  setTimeout(()=>{fx.remove();c.classList.remove('fxOn')},600);
+  const n2=S.n,r0=Math.floor(i/n2),c0=i%n2,g=S.reg[i];
+  cells.forEach((el,j)=>{if(S.reg[j]!==g)return;const d=Math.max(Math.abs(Math.floor(j/n2)-r0),Math.abs(j%n2-c0));
+    el.style.setProperty('--rd',(.22+d*.06).toFixed(2)+'s');el.classList.remove('rglow');void el.offsetWidth;el.classList.add('rglow');
+    setTimeout(()=>el.classList.remove('rglow'),1000+d*60)});
+}
+function implode(i){ // the reverse of burst(): pulled in, faded out, square dims
+  const c=cells[i];if(!c)return;flash(i,'miss',750);
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const sk=document.body.dataset.skin,n=6;
+  const rings=sk==='blush'?[[35,.42],[-35,.42]]:sk==='denim'?[[-22,.34]]:[[0,1]];
+  const fx=document.createElement('span');fx.className='fx in';fx.setAttribute('aria-hidden','true');
+  fx.innerHTML=`<span class="ghost">${ico(prefs.sym)}</span>`+rings.map(([t,y])=>`<b style="--tilt:${t}deg;--sy:${y}"></b>`).join('')+
+    [...Array(n)].map((_,k)=>`<i style="--a:${(k*60+30)}deg;--c:var(${k%2?'--fxB':'--fxA'});--dl:${k%2?.04:0}s"></i>`).join('');
+  c.classList.add('fxOn');c.appendChild(fx);setTimeout(()=>{fx.remove();c.classList.remove('fxOn')},560);
+}
+function place(i){ // a finished hold (or keyboard / long-press from a screen reader) places the mark
+  if(!S||S.done)return;sel=i;const v=S.m[i];
+  if(v===2){toast('That one is right and locked in',1200);render();return}
+  if(v===3){render();return}
+  lastTap={i:-1,t:0};try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}
+  setMark(i,2);
+}
+function undo(){if(!S||S.done||!hist.length)return;const h=hist.pop();S.m=h.m;S.a=h.a;after()}
+function hint(){
+  if(!S||S.done)return;const n=S.n;
+  const open=[];for(let r=0;r<n;r++){const i=r*n+S.sol[r];if(S.m[i]!==2)open.push(i)}
+  if(!open.length)return;const i=open[Math.random()*open.length|0];snap();S.hints++;sel=i;
+  if(prefs.auto)autoX(i,false);S.m[i]=2;S.a[i]=0;if(prefs.auto)autoX(i,true);
+  render();flash(i,'hintCell',3000);toast('Here is one for free',1500);after();
+}
+function shootingStars(){
+  const sky=document.createElement('div');sky.className='sky';
+  const stars=[...Array(14)].map((_,k)=>`<i class="ss" style="--y:${Math.random()*70}%;--a:${10+Math.random()*20}deg;--t:${1.2+Math.random()*1}s;--d:${(k*.17+Math.random()*.2).toFixed(2)}s;--s:${(.8+Math.random()*.8).toFixed(2)}"></i>`);
+  const puffs=[...Array(26)].map(()=>`<i class="pf" style="--x:${Math.random()*100}%;--y:${Math.random()*100}%;--d:${(Math.random()*2.6).toFixed(2)}s;--s:${(.6+Math.random()*1.2).toFixed(2)}"></i>`);
+  sky.innerHTML=stars.join('')+puffs.join('');
+  document.body.appendChild(sky);setTimeout(()=>sky.remove(),5000);
+}
+function win(){
+  S.done=true;saveGame();const n=S.n,T=tierOf(S.tier);shootingStars();
+  const best=prefs.best[T.id];const isBest=!best||S.time<best;if(isBest)prefs.best[T.id]=S.time;
+  prefs.solved[T.id]=(prefs.solved[T.id]||0)+1;savePrefs();
+  const k=TIERS.indexOf(T),nxt=TIERS[k+1],sv=prefs.solved[T.id];
+  cells.forEach((c,i)=>{const v=c.querySelector('.v');if(v)v.style.animationDelay=(Math.floor(i/n)+i%n)*60+'ms';c.classList.add('bloom')});
+  setTimeout(()=>{cells.forEach(c=>c.classList.remove('bloom'));
+    $('#wTime').textContent=fmt(S.time);$('#wHints').textContent=S.hints;$('#wBest').textContent=fmt(prefs.best[T.id]);
+    $('#winMsg').textContent=(isBest?`New best time on ${T.name}. `:`Nicely done on ${T.name}. `)+(S.hints?'':'No hints needed.');
+    const p=$('#prog');
+    if(!nxt)p.innerHTML='Top level. You have done the lot.';
+    else if(prefs.unlockAll||sv>UNLOCK_AFTER)p.innerHTML=`${nxt.name} is open whenever you want it.`;
+    else p.innerHTML=(sv===UNLOCK_AFTER?`${nxt.name} unlocked! `:`${sv} of ${UNLOCK_AFTER} to unlock ${nxt.name} `)+[...Array(UNLOCK_AFTER)].map((_,j)=>`<i class="${j<sv?'f':''}"></i>`).join('');
+    $('#win').hidden=false},1500);
+}
+
+function lose(){
+  S.done=true;S.lost=true;saveGame();
+  $('#loseMsg').textContent=S.hints?'That one was tricky. Have another go!':'That one was tricky. Have another go, and try a hint if you get stuck.';
+  $('#lose').hidden=false;
+}
+function retry(){const n=S.n;S.m=Array(n*n).fill(0);S.a=Array(n*n).fill(0);S.lives=3;S.hints=0;S.time=0;S.done=false;S.lost=false;hist=[];sel=-1;saveGame();render();$('#lose').hidden=true}
+/* ---------- menus ---------- */
+function opts(){
+  const symHTML=SYMS.map(s=>`<button class="opt sym" role="radio" data-sym="${s.id}" aria-checked="${s.id===prefs.sym}" aria-label="${s.name}, ${s.note} colours" style="--c:${s.skin==='wisteria'?'#853DA6':s.skin==='blush'?'#E0407F':s.skin==='denim'?'#24507A':'#5C5466'}">${ico(s.id)}<span class="dots">${s.sw.map(c=>`<i style="background:${c}"></i>`).join('')}</span></button>`).join('');
+  $('#symOpts').innerHTML=symHTML;$('#introSyms').innerHTML=symHTML;
+  $('#tierOpts').innerHTML=TIERS.map(t=>{const u=unlocked(t.id),sv=prefs.solved[t.id]||0,b=prefs.best[t.id];
+    return `<button class="opt" role="radio" data-tier="${t.id}" aria-checked="${t.id===prefs.tier}" aria-disabled="${!u}"><b>${t.name}${u?'':' 🔒'}</b><span>${t.note}</span><span class="st">${u?(sv?`Solved ${sv}`+(b?' · best '+fmt(b):''):'Not yet solved'):`Solve ${UNLOCK_AFTER} ${TIERS[TIERS.indexOf(t)-1].name}`}</span></button>`}).join('');
+  $('#unlockTxt').innerHTML=prefs.unlockAll?'all open':'<button type="button" id="unlockAll">unlock all for testing</button>';
+  $('#resumeBtn').hidden=!S;
+}
+function rulesViz(){
+  const n=4,reg=[0,0,1,1, 0,2,2,1, 3,3,2,1, 3,3,2,2],q=[1,3,0,2];
+  const fill=i=>`var(--r${reg[i]})`;
+  const grid=marks=>{let o='';for(let i=0;i<16;i++){const r=Math.floor(i/n),c=i%n;o+=`<rect x="${c*25}" y="${r*25}" width="25" height="25" fill="${fill(i)}" stroke="var(--grid)" stroke-width="1"/>`}
+    for(const m of marks)o+=m.x?`<text x="${m.c*25+12.5}" y="${m.r*25+13}" font-size="13" text-anchor="middle" dominant-baseline="central" fill="var(--err)">✕</text>`:`<use href="#s-${prefs.sym}" x="${m.c*25+4}" y="${m.r*25+4}" width="17" height="17" style="color:var(--symCol)"/>`;
+    return `<svg viewBox="0 0 100 100">${o}</svg>`};
+  $('#rulesV').innerHTML=`
+    <div>${grid(q.map((c,r)=>({r,c})))}<span>One in every row, every column and every colour</span></div>
+    <div>${grid([{r:0,c:1},{r:1,c:2,x:1},{r:1,c:0,x:1},{r:1,c:1,x:1},{r:0,c:0,x:1},{r:0,c:2,x:1}])}<span>Never touching, not even at a corner</span></div>`;
+}
+const openIntro=()=>{opts();rulesViz();$('#intro').hidden=false};
+const closeIntro=()=>{$('#intro').hidden=true;prefs.seen=true;savePrefs()};
+function openStart(){$('#win').hidden=true;$('#intro').hidden=true;$('#lose').hidden=true;opts();$('#start').hidden=false}
+function closeStart(){$('#start').hidden=true}
+function newGame(){
+  const T=tierOf(prefs.tier),n=T.n;const pz=makeTier(T);if(!pz){toast('That one would not cut. Try again.');return false}
+  S={n,tier:T.id,lv:pz.lv,reg:pz.reg,sol:pz.sol,m:Array(n*n).fill(0),a:Array(n*n).fill(0),time:0,hints:0,lives:3,done:false};
+  hist=[];sel=-1;saveGame();buildBoard();render();return true;
+}
+function startNew(){$('#busy').hidden=false;setTimeout(()=>{if(newGame()){closeStart();$('#win').hidden=true}$('#busy').hidden=true},30)}
+$('#start').addEventListener('click',e=>{
+  if(e.target.id==='unlockAll'){prefs.unlockAll=true;savePrefs();opts();return}
+  const o=e.target.closest('.opt');if(!o)return;
+  if(o.dataset.sym){prefs.sym=o.dataset.sym;applySym();render();rulesViz()}
+  if(o.dataset.tier){if(!unlocked(o.dataset.tier))return;prefs.tier=o.dataset.tier}
+  savePrefs();opts();
+});
+let confirmNew=false;
+$('#newBtn').addEventListener('click',startNew);
+$('#newBtn2').addEventListener('click',()=>{if(S&&!S.done&&S.m.some(v=>v===2)){if(!confirmNew){confirmNew=true;toast('Tap New again to start a fresh puzzle',2000);setTimeout(()=>confirmNew=false,2000);return}}confirmNew=false;startNew()});
+$('#nextBtn').addEventListener('click',startNew);
+$('#retryBtn').addEventListener('click',retry);
+$('#resumeBtn').addEventListener('click',closeStart);
+$('#menuBtn').addEventListener('click',openStart);
+$('#againBtn').addEventListener('click',openStart);
+$('#helpBtn').addEventListener('click',openIntro);
+$('#tipsBtn').addEventListener('click',()=>{prefs.tips=false;savePrefs();$('#tips').hidden=true});
+$('#tips').hidden=!prefs.tips;
+$('#introPlay').addEventListener('click',closeIntro);
+$('#introSettings').addEventListener('click',()=>{closeIntro();openStart()});
+$('#intro').addEventListener('click',e=>{if(e.target.id==='intro'){closeIntro();return}const o=e.target.closest('.opt');if(o&&o.dataset.sym){prefs.sym=o.dataset.sym;savePrefs();applySym();render();opts();rulesViz()}});
+$('#win').addEventListener('click',e=>{if(e.target.id==='win')$('#win').hidden=true});
+/* touch and mouse: tap for ✕, press and hold for the mark. A hold that drifts off the cell is cancelled. */
+let hold=null,skipClick=0;
+const endHold=()=>{if(!hold)return;clearTimeout(hold.t);hold.c.classList.remove('holding');hold=null};
+board.style.setProperty('--hold',HOLD_MS+'ms');
+board.addEventListener('pointerdown',e=>{
+  const c=e.target.closest('.cell');if(!c||!S||S.done||(e.pointerType==='mouse'&&e.button!==0))return;
+  endHold();const i=+c.dataset.i,v=S.m[i];
+  hold={i,c,id:e.pointerId,x:e.clientX,y:e.clientY,done:false,t:0};
+  if(v===0||v===1){c.classList.add('holding');hold.t=setTimeout(()=>{if(!hold||hold.i!==i)return;hold.done=true;c.classList.remove('holding');place(i)},HOLD_MS)}
+});
+board.addEventListener('pointermove',e=>{if(hold&&e.pointerId===hold.id&&Math.hypot(e.clientX-hold.x,e.clientY-hold.y)>12){hold.moved=true;endHold()}});
+board.addEventListener('pointerup',e=>{
+  if(!hold||e.pointerId!==hold.id)return;const h=hold;endHold();skipClick=Date.now();
+  if(h.done||h.moved)return;
+  const c=e.target.closest('.cell');if(c&&+c.dataset.i===h.i)tap(h.i);
+});
+board.addEventListener('pointercancel',()=>{if(hold)hold.moved=true;endHold()});
+board.addEventListener('contextmenu',e=>{ // long-press menus off; TalkBack's double-tap-and-hold arrives here too
+  e.preventDefault();const c=e.target.closest('.cell');if(!c)return;
+  if(hold&&hold.i===+c.dataset.i){if(hold.done)return;hold.done=true;endHold();skipClick=Date.now()}else skipClick=Date.now();
+  place(+c.dataset.i);
+});
+/* a click with no pointer before it comes from a keyboard or a screen reader: treat it as a tap */
+board.addEventListener('click',e=>{const c=e.target.closest('.cell');if(!c)return;if(Date.now()-skipClick<600)return;tap(+c.dataset.i)});
+board.addEventListener('focusin',e=>{const c=e.target.closest('.cell');if(c&&S){sel=+c.dataset.i}});
+$('#undoBtn').addEventListener('click',undo);$('#hintBtn').addEventListener('click',hint);
+$('#autoBtn').addEventListener('click',()=>{prefs.auto=!prefs.auto;savePrefs();render();toast(prefs.auto?'Auto ✕ on':'Auto ✕ off',900)});
+document.addEventListener('keydown',e=>{
+  if(anyOpen()||!S)return;const n=S.n;
+  const ae=document.activeElement;if(ae&&ae.tagName==='BUTTON'&&!ae.classList.contains('cell')&&(e.key===' '||e.key==='Enter'))return; // let tool buttons work
+  if(e.key==='x'||e.key==='X'){if(sel>=0&&S.m[sel]!==2)setMark(sel,S.m[sel]===1?0:1)}
+  else if(e.key===' '||e.key==='Enter'){if(sel>=0){e.preventDefault();if(S.m[sel]===3)setMark(sel,0);else if(S.m[sel]!==2)setMark(sel,2)}}
+  else if((e.ctrlKey||e.metaKey)&&e.key==='z'){e.preventDefault();undo()}
+  else if(e.key.startsWith('Arrow')){e.preventDefault();if(sel<0)sel=0;else{const r=Math.floor(sel/n),c=sel%n;
+    sel=e.key==='ArrowUp'?((r+n-1)%n)*n+c:e.key==='ArrowDown'?((r+1)%n)*n+c:e.key==='ArrowLeft'?r*n+(c+n-1)%n:r*n+(c+1)%n}render();cells[sel].focus()}
+});
+setInterval(()=>{if(!S||S.done||document.hidden||anyOpen())return;S.time++;if(S.time%5===0)saveGame()},1000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&S)saveGame()});
+
+applySym();
+if(S){buildBoard();render();if(S.done&&!S.lost)startNew();else if(S.lost)$('#lose').hidden=false}else newGame();
+if(!prefs.seen)openIntro();
+}
+</script>
+<script>
+/* offline: save the game files on this device after the first visit */
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
