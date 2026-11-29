@@ -278,8 +278,11 @@ h1>span{color:transparent!important;-webkit-text-fill-color:transparent;
     radial-gradient(circle at 37% 62%,transparent calc(var(--sr2) - 9px),rgba(255,236,224,.22) var(--sr2),transparent calc(var(--sr2) + 9px)),
     linear-gradient(#2A1650,#2A1650)!important;
   -webkit-background-clip:text!important;background-clip:text!important;animation:lsheen 9s cubic-bezier(.3,.5,.5,1) 2.5s infinite}
-@keyframes lsheen{0%,5%{--sr:4px;--sr2:-30px}11%{--sr2:4px}30%{--sr:115px}36%{--sr2:115px}37%,100%{--sr:-60px;--sr2:-60px}}
+@keyframes lsheen{0%,5%{--sr:-14px;--sr2:-14px}11%{--sr2:-14px}30%{--sr:130px}36%,100%{--sr:130px;--sr2:130px}}
 @media (prefers-reduced-motion:reduce){.nova-o .vsh{animation:none;opacity:0}h1>span{animation:none}}
+.tierMore{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px;font-size:14px;font-weight:700;color:var(--accent);border-radius:12px}
+.tierMore svg{width:16px;height:16px;transition:transform .2s}.tierMore[aria-expanded=true] svg{transform:rotate(180deg)}
+.gameLegal{margin:10px 0 0!important;font-size:11px;opacity:.75}
 
 /* leaderboard and save codes */
 .lbName{background:color-mix(in srgb,var(--accent) 8%,var(--card));border:1px solid var(--line);border-radius:14px;padding:12px 14px}
@@ -339,6 +342,7 @@ h1>span{color:transparent!important;-webkit-text-fill-color:transparent;
       <button class="tool" id="menuBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 0 18c1.3 0 2-1 2-2 0-1.5-1.2-1.8-1.2-3s1-2 2.2-2H17a4 4 0 0 0 4-4c0-3.9-4-7-9-7z"/><circle cx="7.5" cy="11" r="1.2" fill="currentColor"/><circle cx="10.5" cy="7" r="1.2" fill="currentColor"/><circle cx="15.5" cy="7.5" r="1.2" fill="currentColor"/></svg>Settings</button>
       <button class="tool" id="mapBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.3 16.6c3-1.6 1-5.2 4-6.6s4.2-1.2 3.8-2.6" stroke-dasharray="2 2.6"/></svg>Map</button>
     </div>
+    <p class="legal gameLegal">© 2026 WayMade</p>
   </div>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -739,11 +743,15 @@ function lose(){
 }
 function retry(){const n=S.n;S.m=Array(n*n).fill(0);S.a=Array(n*n).fill(0);S.lives=S.max||3;S.hints=0;S.time=0;S.done=false;S.lost=false;hist=[];sel=-1;saveGame();render();$('#lose').hidden=true}
 /* ---------- menus ---------- */
+let tiersOpen=false;
 function opts(){
   const symHTML=SYMS.map(s=>`<button class="opt sym" role="radio" data-sym="${s.id}" aria-checked="${s.id===prefs.sym}" aria-label="${s.name}, ${s.note} colours" style="--c:${s.skin==='wisteria'?'#853DA6':s.skin==='blush'?'#E0407F':s.skin==='denim'?'#24507A':'#5C5466'}">${ico(s.id)}<span class="dots">${s.sw.map(c=>`<i style="background:${c}"></i>`).join('')}</span></button>`).join('');
   $('#symOpts').innerHTML=symHTML;$('#introSyms').innerHTML=symHTML;
   $('#modeOpts').innerHTML=[['galaxy','Galaxy','Travel the star map, level by level'],['spacewalk','Spacewalk','No map. Keep playing at your level']].map(([id,b,s])=>`<button class="opt" role="radio" data-mode="${id}" aria-checked="${prefs.mode===id}"><b>${b}</b><span>${s}</span></button>`).join('');
-  $('#tierOpts').innerHTML=BANDS.map(B=>`<button class="opt" role="radio" data-tier="${B.id}" aria-checked="${B.id===prefs.skill}"><b>${B.name}</b><span>${B.note}</span><span class="st">${tierCount(B.id)} of ${LEVELS}<br>solved</span></button>`).join('');
+  if($('#start').hidden)tiersOpen=false;
+  const tOpt=B=>`<button class="opt" role="radio" data-tier="${B.id}" aria-checked="${B.id===prefs.skill}"><b>${B.name}</b><span>${B.note}</span><span class="st">${tierCount(B.id)} of ${LEVELS}<br>solved</span></button>`;
+  $('#tierOpts').innerHTML=(tiersOpen?BANDS.map(tOpt).join(''):tOpt(bandById(prefs.skill)))+
+    `<button class="tierMore" aria-expanded="${tiersOpen}">${tiersOpen?'Hide the other tiers':'Show the other tiers'}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>`;
   $('#unlockTxt').textContent=prefs.unlockAll?'all open':'';
   $('#resumeBtn').hidden=!S||S.done;
 }
@@ -761,6 +769,7 @@ const openIntro=()=>{opts();rulesViz();$('#intro').hidden=false};
 const closeIntro=()=>{$('#intro').hidden=true;prefs.seen=true;savePrefs();maybeTrick()};
 function openStart(){lbYou();$('#win').hidden=true;$('#intro').hidden=true;$('#lose').hidden=true;opts();$('#start').hidden=false}
 function closeStart(){$('#start').hidden=true}
+$('#tierOpts').addEventListener('click',e=>{if(e.target.closest('.tierMore')){e.stopPropagation();tiersOpen=!tiersOpen;opts()}});
 $('#start').addEventListener('click',e=>{
   const o=e.target.closest('.opt');if(!o)return;
   if(o.dataset.sym){prefs.sym=o.dataset.sym;applySym();render();rulesViz()}
