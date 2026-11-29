@@ -1,0 +1,10 @@
+// Cloudflare hosting for WayMade | Nova. The game is plain files, so there is nothing to build.
+{
+  "name": "waymade-nova",
+  "compatibility_date": "2026-11-01",
+  // empty on purpose: lets Cloudflare build a preview copy of each pull request
+  "previews": {},
+  "assets": {
+    "directory": "./"
+  }
+}
