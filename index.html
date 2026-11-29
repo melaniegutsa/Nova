@@ -481,7 +481,7 @@ function opts(){
   $('#symOpts').innerHTML=symHTML;$('#introSyms').innerHTML=symHTML;
   $('#tierOpts').innerHTML=TIERS.map(t=>{const u=unlocked(t.id),sv=prefs.solved[t.id]||0,b=prefs.best[t.id];
     return `<button class="opt" role="radio" data-tier="${t.id}" aria-checked="${t.id===prefs.tier}" aria-disabled="${!u}"><b>${t.name}${u?'':' 🔒'}</b><span>${t.note}</span><span class="st">${u?(sv?`Solved ${sv}`+(b?' · best '+fmt(b):''):'Not yet solved'):`Solve ${UNLOCK_AFTER} ${TIERS[TIERS.indexOf(t)-1].name}`}</span></button>`}).join('');
-  $('#unlockTxt').innerHTML=prefs.unlockAll?'all open':'<button type="button" id="unlockAll">unlock all for testing</button>';
+  $('#unlockTxt').textContent=prefs.unlockAll?'all open':'';
   $('#resumeBtn').hidden=!S;
 }
 function rulesViz(){
@@ -520,6 +520,8 @@ $('#resumeBtn').addEventListener('click',closeStart);
 $('#menuBtn').addEventListener('click',openStart);
 $('#againBtn').addEventListener('click',openStart);
 $('#helpBtn').addEventListener('click',openIntro);
+// hidden tester switch: tap the small WayMade credit five times quickly to open every level
+let credTaps=0,credT=0;$('.byline').addEventListener('click',()=>{clearTimeout(credT);credT=setTimeout(()=>credTaps=0,1500);if(++credTaps>=5){credTaps=0;prefs.unlockAll=!prefs.unlockAll;savePrefs();opts();toast(prefs.unlockAll?'All levels open':'Levels back to normal',1400)}});
 $('#tipsBtn').addEventListener('click',()=>{prefs.tips=false;savePrefs();$('#tips').hidden=true});
 $('#tips').hidden=!prefs.tips;
 $('#introPlay').addEventListener('click',closeIntro);
