@@ -3,6 +3,8 @@
 {
   "name": "waymade-nova",
   "compatibility_date": "2026-11-01",
+  // empty on purpose: lets Cloudflare build a preview copy of each pull request
+  "previews": {},
   "main": "worker/index.js",
   "assets": {
     "directory": "./",
@@ -13,8 +15,6 @@
     {
       "binding": "DB",
       "database_name": "nova-players",
-      // replace with the id that `npx wrangler d1 create nova-players` prints
-      "database_id": "REPLACE_WITH_DATABASE_ID",
       "migrations_dir": "migrations"
     }
   ]

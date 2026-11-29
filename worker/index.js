@@ -3,6 +3,10 @@
 import { genName, newCode, normCode, NAME_WORDS, PLACE_WORDS } from './names.js';
 import { checkName } from './filter.js';
 import { adminPage } from './admin.js';
+import { SCHEMA } from './schema.js';
+
+let ready = null;
+const ensureTables = (env) => (ready ??= env.DB.batch(SCHEMA.map((q) => env.DB.prepare(q))).catch((e) => { ready = null; throw e; }));
 
 const MAX_BODY = 96 * 1024;
 const BOARD_SIZE = 50;
@@ -225,6 +229,7 @@ export default {
     if (!path.startsWith('/api/')) return env.ASSETS.fetch(req);
     if (!env.DB) return oops('The leaderboard is not set up yet', 503);
     try {
+      await ensureTables(env);
       const m = req.method;
       if (path === '/api/board' && m === 'GET') return await board(req, env, url);
       if (path === '/api/join' && m === 'POST') return await join(req, env);

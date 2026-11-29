@@ -1,6 +1,7 @@
--- Nova players and leaderboard. Nothing personal is stored: a random id, a hashed save code,
+-- Nova players and leaderboard. worker/schema.js holds the same tables and makes them on first use.
+-- Nothing personal is stored: a random id, a hashed save code,
 -- the player's game name, their points and their saved progress.
-CREATE TABLE players (
+CREATE TABLE IF NOT EXISTS players (
   id TEXT PRIMARY KEY,
   code_hash TEXT NOT NULL UNIQUE,
   name TEXT NOT NULL,
@@ -13,19 +14,19 @@ CREATE TABLE players (
   created INTEGER NOT NULL,
   updated INTEGER NOT NULL
 );
-CREATE INDEX players_board ON players (on_board, points DESC);
-CREATE INDEX players_own ON players (own, updated DESC);
+CREATE INDEX IF NOT EXISTS players_board ON players (on_board, points DESC);
+CREATE INDEX IF NOT EXISTS players_own ON players (own, updated DESC);
 
-CREATE TABLE weekly (
+CREATE TABLE IF NOT EXISTS weekly (
   player_id TEXT NOT NULL,
   week TEXT NOT NULL,             -- the Monday the week starts, in New Zealand time
   points INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY (player_id, week)
 );
-CREATE INDEX weekly_board ON weekly (week, points DESC);
+CREATE INDEX IF NOT EXISTS weekly_board ON weekly (week, points DESC);
 
 -- wrong save codes, counted per hashed address per 10 minutes, to stop guessing
-CREATE TABLE tries (
+CREATE TABLE IF NOT EXISTS tries (
   who TEXT NOT NULL,
   slot INTEGER NOT NULL,
   n INTEGER NOT NULL DEFAULT 0,

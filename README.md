@@ -17,11 +17,9 @@ Typed names go through `worker/filter.js`. To see them and remove any that aren'
 
 ### Setting it up on Cloudflare (once)
 
-1. `npx wrangler d1 create nova-players` and paste the `database_id` it prints into `wrangler.jsonc`.
-2. `npx wrangler d1 migrations apply nova-players --remote`
-3. `npx wrangler secret put ADMIN_KEY` and type a long password only you know (it opens `/admin`).
-4. Optional: `npx wrangler secret put CODE_PEPPER` with another long random value, before anyone plays. Don't change it later, or saved codes stop working.
-5. `npx wrangler deploy`
+1. In the Cloudflare dashboard, open the `waymade-nova` Worker, then Settings, then Variables and Secrets. Add a secret called `ADMIN_KEY` with a long password only you know (it opens `/admin`). Or run `npx wrangler secret put ADMIN_KEY`.
+2. Deploy as usual. Cloudflare makes the `nova-players` database on the first deploy, and the server makes its own tables the first time it's used. If a deploy ever says it can't make the database, run `npx wrangler d1 create nova-players` once and deploy again.
+3. Optional, before anyone plays: add another secret, `CODE_PEPPER`, with a long random value. Don't change it later, or saved codes stop working.
 
 Free plan limits (100,000 requests a day, 5 GB of database) are far more than Nova needs.
 
