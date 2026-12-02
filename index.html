@@ -187,7 +187,7 @@ body[data-skin=nocturne]{--fxRing:#F4F0FA;--fxA:#F4F0FA;--fxB:#B9B2CC;--spin:-50
 .stop{all:unset;box-sizing:border-box;position:absolute;translate:-50% -50%;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;cursor:pointer;font:800 15px/1 'Nunito',sans-serif;color:#F4F0FA;
   background:#2B1B55;border:2.5px solid color-mix(in srgb,var(--a) 85%,#fff)}
 .stop.done{border:0;color:#fff;background:radial-gradient(circle at 34% 30%,color-mix(in srgb,var(--a) 70%,#fff),var(--a) 45%,var(--b));box-shadow:0 6px 18px -6px #000a,inset 0 -3px 6px #0003}
-.stop.k-breather{width:42px;height:42px;font-size:13px;border-style:dashed}.stop.k-breather.done{border:0}
+
 .stop.k-challenge{width:60px;height:60px;border-color:#F2A65E;box-shadow:0 0 0 4px #F2A65E2e}.stop.k-challenge.done{background:radial-gradient(circle at 34% 30%,#FFE1B8,#F2A65E 40%,#8A3A6E)}
 .stop.k-bonus{border-color:#F6D592;box-shadow:0 0 0 3px #F6D59226}.stop.k-bonus.done{background:radial-gradient(circle at 34% 30%,#FFF8E4,#F6D592 45%,#B0507E);color:#2A1650}
 .stop .bd{position:absolute;top:-6px;right:-8px;min-width:22px;height:22px;padding:0 5px;box-sizing:border-box;border-radius:11px;display:grid;place-items:center;font-size:11px;font-weight:900;background:#F6D592;color:#2A1650;box-shadow:0 2px 6px #0006}
@@ -200,7 +200,7 @@ body[data-skin=nocturne]{--fxRing:#F4F0FA;--fxA:#F4F0FA;--fxB:#B9B2CC;--spin:-50
 .stop:focus-visible{outline:3px solid #F4F0FA;outline-offset:4px}
 .mapNote{text-align:center;color:#CDBEE0;font-weight:700;font-size:14px;margin:8px 0 0}
 .legend{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center;margin-top:18px;font-size:12px;font-weight:700;color:#CDBEE0}
-.legend span{display:inline-flex;align-items:center;gap:6px}.lg{width:14px;height:14px;border-radius:50%;border:2px solid #B47BCE}.lg.k-breather{border-style:dashed;width:11px;height:11px}.lg.k-bonus{border-color:#F6D592}.lg.k-challenge{border-color:#F2A65E;width:16px;height:16px}
+.legend span{display:inline-flex;align-items:center;gap:6px}.lg{width:14px;height:14px;border-radius:50%;border:2px solid #B47BCE}.lg.k-bonus{border-color:#F6D592}.lg.k-challenge{border-color:#F2A65E;width:16px;height:16px}
 .mapFree{margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;border-radius:16px;background:#ffffff0f;border:1px solid #ffffff1f}
 .mapFree b{display:block;font:700 17px/1.2 'Comfortaa',sans-serif}.mapFree span{font-size:13px;color:#CDBEE0;font-weight:700}
 .mapFree .btn{flex:0 0 auto;padding:11px 18px;background:#F4F0FA;color:#2A1650}
@@ -420,7 +420,7 @@ const BANDS=[
 const bandById=id=>BANDS.find(x=>x.id===id)||BANDS[0];
 const nextBand=id=>BANDS[BANDS.indexOf(bandById(id))+1];
 /* special boards: breathers (easier), bonus (one try), challenge (extra hard). The same rule made the boards. */
-const KINDS={normal:{pts:1,tag:''},breather:{pts:1,tag:'Breather'},bonus:{pts:2,tag:'Bonus'},challenge:{pts:3,tag:'Challenge'}};
+const KINDS={normal:{pts:1,tag:''},breather:{pts:1,tag:''},bonus:{pts:2,tag:'Bonus'},challenge:{pts:3,tag:'Challenge'}};
 const kindOf=(t,b)=>{if(t==='beginner'&&b<=50)return'normal';if(b%25===13)return'challenge';if(t!=='beginner'&&b%5===0)return'breather';if(b%10===7)return'bonus';return'normal'};
 const tier=()=>prefs.skill;
 const prog=t=>{prefs.tp=prefs.tp||{};return prefs.tp[t]=prefs.tp[t]||{reach:1,cleared:''.padEnd(LEVELS,'0')}};
@@ -674,7 +674,7 @@ function win(){
     if(offer){$('#winTitle').textContent=`Ready for ${up.name}?`;
       $('#winMsg').textContent=`Your ${bandById(t).name} boards are now as hard as the start of ${up.name}. Move up to ${up.name} board 1, or stay and keep going. We will ask again in 100 boards.`;$('#winMsg').hidden=false;
       $('#againBtn').textContent=`Stay on ${bandById(t).name}`;$('#nextBtn').textContent=`Move up to ${up.name}`;$('#win').hidden=false;return}
-    $('#winTitle').textContent=S.kind==='challenge'?'Challenge beaten!':S.kind==='bonus'?'Bonus won!':S.kind==='breather'?'Nice and easy':'Solved!';
+    $('#winTitle').textContent=S.kind==='challenge'?'Challenge beaten!':S.kind==='bonus'?'Bonus won!':'Solved!';
     let msg='';
     if(fresh&&b===LEVELS)msg=`That was the last ${bandById(t).name} board. You have crossed the whole star map!`;
     else if(fresh&&b===G.to&&prefs.mode==='galaxy')msg=`You have explored ${G.name}! Next stop: ${galaxyOf(b+1).name}.`;
@@ -747,7 +747,7 @@ function startLevel(b,t=tier()){
   hist=[];sel=-1;saveGame();buildBoard();render();closeMap();['#win','#lose','#start'].forEach(s=>$(s).hidden=true);
   if(!maybeTrick())kindToast();
 }
-const kindToast=()=>{if(!S)return;const t={bonus:'Bonus board: just one try, worth 2 points',challenge:'Challenge board: extra hard, worth 3 points',breather:'Breather: an easier one to catch your breath'}[S.kind];if(t)setTimeout(()=>toast(t,2600),250)};
+const kindToast=()=>{if(!S)return;const t={bonus:'Bonus board: just one try, worth 2 points',challenge:'Challenge board: extra hard, worth 3 points'}[S.kind];if(t)setTimeout(()=>toast(t,2600),250)};
 function maybeTrick(){if(!S||S.done||!$('#intro').hidden)return false;prefs.places=prefs.places||{};const g=galaxyOf(S.L).i,key=S.t+':'+g;
   if(!prefs.places[key]){showPlace(g,key);return true}if(prefs.tricks[S.t])return false;showTrick(bandById(S.t));return true}
 let cardFor=null;
@@ -803,7 +803,7 @@ function renderMap(){
         <svg class="path" viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true"><path class="glow" d="${d}"/><path d="${d}"/>${lit?`<path class="litglow" d="${lit}"/><path class="lit" d="${lit}"/>`:''}</svg>${nodes}
       </div></section>
     ${nx?`<button class="nextStop" id="gNext2" style="--t:${SKY_TINT[nx.t]||B.a}"><span class="np" aria-hidden="true">${placePic(nx.t)}</span><span><small>Next stop after board ${G.to}</small><b>${nx.name}</b><small>${nx.kind}</small></span><span aria-hidden="true" class="arr">›</span></button>`:`<div class="nextStop end"><span><small>The end of the map</small><b>The farthest light we know</b></span></div>`}
-    <div class="legend"><span><i class="lg k-normal"></i>Board · 1 point</span><span><i class="lg k-breather"></i>Breather · 1</span><span><i class="lg k-bonus"></i>Bonus, one try · 2</span><span><i class="lg k-challenge"></i>Challenge · 3</span></div>
+    <div class="legend"><span><i class="lg k-normal"></i>Board · 1 point</span><span><i class="lg k-bonus"></i>Bonus, one try · 2</span><span><i class="lg k-challenge"></i>Challenge · 3</span></div>
     <div class="mapFree"><div><b>${prefs.mode==='spacewalk'?'You are on a spacewalk':'Spacewalk'}</b><span>${prefs.mode==='spacewalk'?'Tap any board here to go back to the map':'No map. Keep playing at your tier'}</span></div><button class="btn" id="mapSettings">Settings</button></div>`;
   {const p=points();$('#mapTot').innerHTML=`${moonIco}${p} ${p===1?'point':'points'}`}
 }
