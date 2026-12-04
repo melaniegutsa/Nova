@@ -283,6 +283,50 @@ h1>span{color:transparent!important;-webkit-text-fill-color:transparent;
 .tierMore{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px;font-size:14px;font-weight:700;color:var(--accent);border-radius:12px}
 .tierMore svg{width:16px;height:16px;transition:transform .2s}.tierMore[aria-expanded=true] svg{transform:rotate(180deg)}
 .gameLegal{margin:10px 0 0!important;font-size:11px;opacity:.75}
+
+/* leaderboard and save codes */
+.lbName{background:color-mix(in srgb,var(--accent) 8%,var(--card));border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.lbName>b{font:700 19px/1.2 var(--tfont),sans-serif;color:var(--ink)}
+.lbName p{margin:6px 0 0;font-size:13px;color:var(--muted);line-height:1.45}
+.lbRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.lbSmall{all:unset;box-sizing:border-box;padding:9px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:14px;cursor:pointer;min-height:44px;display:inline-flex;align-items:center}
+.lbSmall:focus-visible,.lbDel:focus-visible,.lbLink:focus-visible,.nm:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.lbForm{display:flex;gap:8px;margin-top:10px}
+.lbForm[hidden]{display:none}
+.lbForm input{flex:1;min-width:0;box-sizing:border-box;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 16px system-ui,sans-serif}
+.lbTip{font-size:12.5px;color:var(--muted);margin:8px 0 0!important;line-height:1.45}
+.lbTip:empty{display:none}
+.lbToggle{display:flex;align-items:center;gap:10px;margin-top:12px;font-weight:700;font-size:14px;color:var(--ink);min-height:44px;cursor:pointer}
+.lbToggle input{width:22px;height:22px;accent-color:var(--accent)}
+.lbCode{display:flex;align-items:center;gap:10px;margin:0!important;flex-wrap:wrap}
+.lbCode code{font:800 18px/1 ui-monospace,Menlo,monospace;letter-spacing:.06em;color:var(--ink);background:color-mix(in srgb,var(--accent) 10%,var(--card));padding:10px 12px;border-radius:10px;user-select:all}
+.lbDel{all:unset;margin-top:14px;font-size:13px;font-weight:700;color:var(--err);cursor:pointer;min-height:44px;display:inline-flex;align-items:center}
+.lbLink{all:unset;cursor:pointer;font-weight:700;color:var(--accent);font-size:15px;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+#wRank{margin:2px 0 0;text-align:center}
+#wRank[hidden]{display:none}
+.lbTabs{display:flex;gap:6px;background:color-mix(in srgb,var(--accent) 8%,var(--card));padding:4px;border-radius:14px;margin:4px 0 12px}
+.lbTabs button{all:unset;flex:1;text-align:center;padding:10px;border-radius:10px;font-weight:800;font-size:14px;color:var(--muted);cursor:pointer}
+.lbTabs button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 2px 8px -4px #0004}
+#lbList ol{list-style:none;margin:0;padding:0}
+#lbList li{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:8px;padding:6px 8px;border-radius:12px}
+#lbList li:nth-child(odd):not(.lbFact){background:color-mix(in srgb,var(--line) 40%,transparent)}
+#lbList li.me{background:color-mix(in srgb,var(--accent) 16%,var(--card))!important;outline:2px solid color-mix(in srgb,var(--accent) 40%,transparent)}
+#lbList .rk{font-weight:800;color:var(--muted);text-align:center}
+#lbList .nm{all:unset;font-weight:700;color:var(--ink);overflow-wrap:anywhere;min-height:36px;display:flex;align-items:center;cursor:default}
+#lbList .nm[data-g]{cursor:pointer}
+#lbList .nm i{font-style:normal;color:var(--muted);font-weight:600;margin-left:4px}
+#lbList li>b{font-variant-numeric:tabular-nums;color:var(--ink)}
+#lbList li.lbFact{display:block;font-size:13px;color:var(--muted);line-height:1.45;padding:4px 10px 10px 50px;background:none}
+.lbNote{color:var(--muted);text-align:center;padding:18px 6px;margin:0}
+#lbMe{margin:10px 0 0;text-align:center;font-size:14px;color:var(--ink)}
+#lbMe:empty{display:none}
+.mapBtns{display:flex;gap:8px}
+.lbChip{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:7px;padding:8px 14px;min-height:44px;flex:none;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--accent);font-weight:800;font-size:13px;cursor:pointer;white-space:nowrap}
+.lbChip svg{flex:none}
+.lbChip:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.lbChip.new{animation:lbPulse 1.6s ease-in-out 3}
+@keyframes lbPulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 45%,transparent)}50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--accent) 0%,transparent)}}
+@media (prefers-reduced-motion:reduce){.lbChip.new{animation:none}}
 </style>
 </head>
 <body data-skin="wisteria">
@@ -290,7 +334,7 @@ h1>span{color:transparent!important;-webkit-text-fill-color:transparent;
 <linearGradient id="g-vortex" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="24" y2="24"><stop offset="0" stop-color="#B47BCE"/><stop offset="1" stop-color="#6E2F8C"/></linearGradient><linearGradient id="g-atom" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="24" y2="24"><stop offset="0" stop-color="#F48FB8"/><stop offset="1" stop-color="#C2185B"/></linearGradient><linearGradient id="g-comet" gradientUnits="userSpaceOnUse" x1="4" y1="4" x2="20" y2="20"><stop offset="0" stop-color="#4A84C4"/><stop offset="1" stop-color="#12284A"/></linearGradient><linearGradient id="g-crescent" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="24" y2="24"><stop offset="0" stop-color="#F4F0FA"/><stop offset="1" stop-color="#8F86A6"/></linearGradient><symbol id="s-spark" viewBox="0 0 24 24"><path d="M12 1C12.7 7.8 16.2 11.3 23 12 16.2 12.7 12.7 16.2 12 23 11.3 16.2 7.8 12.7 1 12 7.8 11.3 11.3 7.8 12 1Z" fill="currentColor"/></symbol><symbol id="s-vortex" viewBox="0 0 24 24"><path d="M21.33 6.17 L21.11 5.87 L20.85 5.60 L20.55 5.34 L20.22 5.11 L19.86 4.91 L19.47 4.73 L19.06 4.58 L18.63 4.45 L18.17 4.35 L17.70 4.27 L17.21 4.22 L16.71 4.20 L16.20 4.20 L15.68 4.23 L15.16 4.29 L14.63 4.36 L14.10 4.46 L13.56 4.59 L13.03 4.73 L12.50 4.90 L11.98 5.08 L11.46 5.29 L10.95 5.51 L10.45 5.75 L9.96 6.00 L9.49 6.27 L9.02 6.55 L8.57 6.84 L8.14 7.15 L7.73 7.46 L7.33 7.79 L6.95 8.12 L6.59 8.46 L6.26 8.81 L5.94 9.17 L5.64 9.53 L5.42 9.93 L5.23 10.33 L5.06 10.72 L4.93 11.12 L4.81 11.52 L4.73 11.91 L4.68 12.29 L4.65 12.67 L4.66 13.05 L4.70 13.42 L4.77 13.77 L4.87 14.11 L5.01 14.44 L5.17 14.74 L5.37 15.02 L5.59 15.28 L5.83 15.50 L6.08 15.70 L6.36 15.86 L6.64 16.00 L6.93 16.11 L7.22 16.19 L7.52 16.25 L7.82 16.29 L8.12 16.30 L8.41 16.30 L8.71 16.27 L9.00 16.23 L9.29 16.18 L9.57 16.11 L9.85 16.03 L10.13 15.93 L10.39 15.82 L10.65 15.70 L10.90 15.58 L11.14 15.44 L11.37 15.29 L11.59 15.14 L11.80 14.98 L12.00 14.82 L12.18 14.65 L12.35 14.48 L12.51 14.31 L12.65 14.13 L12.78 13.96 L12.89 13.78 L12.99 13.61 L13.06 13.44 L13.13 13.28 L13.17 13.12 L13.20 12.96 L13.20 12.82 L13.19 12.68 L13.15 12.56 L13.15 12.56 L13.07 12.66 L13.00 12.75 L12.92 12.85 L12.83 12.95 L12.74 13.05 L12.63 13.16 L12.52 13.26 L12.39 13.37 L12.25 13.47 L12.11 13.58 L11.95 13.68 L11.78 13.78 L11.61 13.88 L11.42 13.98 L11.23 14.07 L11.03 14.16 L10.82 14.24 L10.61 14.31 L10.40 14.38 L10.18 14.43 L9.96 14.48 L9.73 14.52 L9.51 14.55 L9.30 14.57 L9.08 14.57 L8.87 14.57 L8.67 14.55 L8.48 14.52 L8.30 14.49 L8.13 14.44 L7.97 14.38 L7.83 14.31 L7.70 14.24 L7.60 14.16 L7.51 14.08 L7.43 14.00 L7.37 13.91 L7.32 13.82 L7.29 13.73 L7.26 13.64 L7.24 13.54 L7.23 13.43 L7.23 13.32 L7.23 13.19 L7.25 13.05 L7.28 12.89 L7.33 12.72 L7.39 12.53 L7.47 12.33 L7.57 12.11 L7.68 11.89 L7.82 11.65 L7.98 11.41 L8.16 11.15 L8.31 10.86 L8.49 10.55 L8.69 10.24 L8.91 9.93 L9.16 9.61 L9.43 9.29 L9.72 8.98 L10.04 8.66 L10.37 8.35 L10.72 8.05 L11.09 7.75 L11.48 7.46 L11.88 7.19 L12.29 6.92 L12.71 6.67 L13.15 6.43 L13.59 6.21 L14.04 6.01 L14.49 5.82 L14.95 5.66 L15.41 5.51 L15.87 5.38 L16.33 5.28 L16.78 5.20 L17.23 5.14 L17.67 5.10 L18.10 5.09 L18.52 5.11 L18.93 5.14 L19.33 5.21 L19.71 5.30 L20.07 5.41 L20.42 5.56 L20.75 5.73 L21.05 5.93 L21.33 6.17Z" fill="url(#g-vortex)"/><path d="M2.67 17.83 L2.89 18.13 L3.15 18.40 L3.45 18.66 L3.78 18.89 L4.14 19.09 L4.53 19.27 L4.94 19.42 L5.37 19.55 L5.83 19.65 L6.30 19.73 L6.79 19.78 L7.29 19.80 L7.80 19.80 L8.32 19.77 L8.84 19.71 L9.37 19.64 L9.90 19.54 L10.44 19.41 L10.97 19.27 L11.50 19.10 L12.02 18.92 L12.54 18.71 L13.05 18.49 L13.55 18.25 L14.04 18.00 L14.51 17.73 L14.98 17.45 L15.43 17.16 L15.86 16.85 L16.27 16.54 L16.67 16.21 L17.05 15.88 L17.41 15.54 L17.74 15.19 L18.06 14.83 L18.36 14.47 L18.58 14.07 L18.77 13.67 L18.94 13.28 L19.07 12.88 L19.19 12.48 L19.27 12.09 L19.32 11.71 L19.35 11.33 L19.34 10.95 L19.30 10.58 L19.23 10.23 L19.13 9.89 L18.99 9.56 L18.83 9.26 L18.63 8.98 L18.41 8.72 L18.17 8.50 L17.92 8.30 L17.64 8.14 L17.36 8.00 L17.07 7.89 L16.78 7.81 L16.48 7.75 L16.18 7.71 L15.88 7.70 L15.59 7.70 L15.29 7.73 L15.00 7.77 L14.71 7.82 L14.43 7.89 L14.15 7.97 L13.87 8.07 L13.61 8.18 L13.35 8.30 L13.10 8.42 L12.86 8.56 L12.63 8.71 L12.41 8.86 L12.20 9.02 L12.00 9.18 L11.82 9.35 L11.65 9.52 L11.49 9.69 L11.35 9.87 L11.22 10.04 L11.11 10.22 L11.01 10.39 L10.94 10.56 L10.87 10.72 L10.83 10.88 L10.80 11.04 L10.80 11.18 L10.81 11.32 L10.85 11.44 L10.85 11.44 L10.93 11.34 L11.00 11.25 L11.08 11.15 L11.17 11.05 L11.26 10.95 L11.37 10.84 L11.48 10.74 L11.61 10.63 L11.75 10.53 L11.89 10.42 L12.05 10.32 L12.22 10.22 L12.39 10.12 L12.58 10.02 L12.77 9.93 L12.97 9.84 L13.18 9.76 L13.39 9.69 L13.60 9.62 L13.82 9.57 L14.04 9.52 L14.27 9.48 L14.49 9.45 L14.70 9.43 L14.92 9.43 L15.13 9.43 L15.33 9.45 L15.52 9.48 L15.70 9.51 L15.87 9.56 L16.03 9.62 L16.17 9.69 L16.30 9.76 L16.40 9.84 L16.49 9.92 L16.57 10.00 L16.63 10.09 L16.68 10.18 L16.71 10.27 L16.74 10.36 L16.76 10.46 L16.77 10.57 L16.77 10.68 L16.77 10.81 L16.75 10.95 L16.72 11.11 L16.67 11.28 L16.61 11.47 L16.53 11.67 L16.43 11.89 L16.32 12.11 L16.18 12.35 L16.02 12.59 L15.84 12.85 L15.69 13.14 L15.51 13.45 L15.31 13.76 L15.09 14.07 L14.84 14.39 L14.57 14.71 L14.28 15.02 L13.96 15.34 L13.63 15.65 L13.28 15.95 L12.91 16.25 L12.52 16.54 L12.12 16.81 L11.71 17.08 L11.29 17.33 L10.85 17.57 L10.41 17.79 L9.96 17.99 L9.51 18.18 L9.05 18.34 L8.59 18.49 L8.13 18.62 L7.67 18.72 L7.22 18.80 L6.77 18.86 L6.33 18.90 L5.90 18.91 L5.48 18.89 L5.07 18.86 L4.67 18.79 L4.29 18.70 L3.93 18.59 L3.58 18.44 L3.25 18.27 L2.95 18.07 L2.67 17.83Z" fill="url(#g-vortex)"/></symbol><radialGradient id="g-vortex-logo" gradientUnits="userSpaceOnUse" cx="12" cy="12" r="9.5"><stop offset="0" stop-color="#F2A65E"/><stop offset=".38" stop-color="#B0507E"/><stop offset=".7" stop-color="#5A2378"/><stop offset="1" stop-color="#2A1650"/></radialGradient><symbol id="s-vortex-logo" viewBox="0 0 24 24"><path d="M21.33 6.17 L21.11 5.87 L20.85 5.60 L20.55 5.34 L20.22 5.11 L19.86 4.91 L19.47 4.73 L19.06 4.58 L18.63 4.45 L18.17 4.35 L17.70 4.27 L17.21 4.22 L16.71 4.20 L16.20 4.20 L15.68 4.23 L15.16 4.29 L14.63 4.36 L14.10 4.46 L13.56 4.59 L13.03 4.73 L12.50 4.90 L11.98 5.08 L11.46 5.29 L10.95 5.51 L10.45 5.75 L9.96 6.00 L9.49 6.27 L9.02 6.55 L8.57 6.84 L8.14 7.15 L7.73 7.46 L7.33 7.79 L6.95 8.12 L6.59 8.46 L6.26 8.81 L5.94 9.17 L5.64 9.53 L5.42 9.93 L5.23 10.33 L5.06 10.72 L4.93 11.12 L4.81 11.52 L4.73 11.91 L4.68 12.29 L4.65 12.67 L4.66 13.05 L4.70 13.42 L4.77 13.77 L4.87 14.11 L5.01 14.44 L5.17 14.74 L5.37 15.02 L5.59 15.28 L5.83 15.50 L6.08 15.70 L6.36 15.86 L6.64 16.00 L6.93 16.11 L7.22 16.19 L7.52 16.25 L7.82 16.29 L8.12 16.30 L8.41 16.30 L8.71 16.27 L9.00 16.23 L9.29 16.18 L9.57 16.11 L9.85 16.03 L10.13 15.93 L10.39 15.82 L10.65 15.70 L10.90 15.58 L11.14 15.44 L11.37 15.29 L11.59 15.14 L11.80 14.98 L12.00 14.82 L12.18 14.65 L12.35 14.48 L12.51 14.31 L12.65 14.13 L12.78 13.96 L12.89 13.78 L12.99 13.61 L13.06 13.44 L13.13 13.28 L13.17 13.12 L13.20 12.96 L13.20 12.82 L13.19 12.68 L13.15 12.56 L13.15 12.56 L13.07 12.66 L13.00 12.75 L12.92 12.85 L12.83 12.95 L12.74 13.05 L12.63 13.16 L12.52 13.26 L12.39 13.37 L12.25 13.47 L12.11 13.58 L11.95 13.68 L11.78 13.78 L11.61 13.88 L11.42 13.98 L11.23 14.07 L11.03 14.16 L10.82 14.24 L10.61 14.31 L10.40 14.38 L10.18 14.43 L9.96 14.48 L9.73 14.52 L9.51 14.55 L9.30 14.57 L9.08 14.57 L8.87 14.57 L8.67 14.55 L8.48 14.52 L8.30 14.49 L8.13 14.44 L7.97 14.38 L7.83 14.31 L7.70 14.24 L7.60 14.16 L7.51 14.08 L7.43 14.00 L7.37 13.91 L7.32 13.82 L7.29 13.73 L7.26 13.64 L7.24 13.54 L7.23 13.43 L7.23 13.32 L7.23 13.19 L7.25 13.05 L7.28 12.89 L7.33 12.72 L7.39 12.53 L7.47 12.33 L7.57 12.11 L7.68 11.89 L7.82 11.65 L7.98 11.41 L8.16 11.15 L8.31 10.86 L8.49 10.55 L8.69 10.24 L8.91 9.93 L9.16 9.61 L9.43 9.29 L9.72 8.98 L10.04 8.66 L10.37 8.35 L10.72 8.05 L11.09 7.75 L11.48 7.46 L11.88 7.19 L12.29 6.92 L12.71 6.67 L13.15 6.43 L13.59 6.21 L14.04 6.01 L14.49 5.82 L14.95 5.66 L15.41 5.51 L15.87 5.38 L16.33 5.28 L16.78 5.20 L17.23 5.14 L17.67 5.10 L18.10 5.09 L18.52 5.11 L18.93 5.14 L19.33 5.21 L19.71 5.30 L20.07 5.41 L20.42 5.56 L20.75 5.73 L21.05 5.93 L21.33 6.17Z" fill="url(#g-vortex-logo)"/><path d="M2.67 17.83 L2.89 18.13 L3.15 18.40 L3.45 18.66 L3.78 18.89 L4.14 19.09 L4.53 19.27 L4.94 19.42 L5.37 19.55 L5.83 19.65 L6.30 19.73 L6.79 19.78 L7.29 19.80 L7.80 19.80 L8.32 19.77 L8.84 19.71 L9.37 19.64 L9.90 19.54 L10.44 19.41 L10.97 19.27 L11.50 19.10 L12.02 18.92 L12.54 18.71 L13.05 18.49 L13.55 18.25 L14.04 18.00 L14.51 17.73 L14.98 17.45 L15.43 17.16 L15.86 16.85 L16.27 16.54 L16.67 16.21 L17.05 15.88 L17.41 15.54 L17.74 15.19 L18.06 14.83 L18.36 14.47 L18.58 14.07 L18.77 13.67 L18.94 13.28 L19.07 12.88 L19.19 12.48 L19.27 12.09 L19.32 11.71 L19.35 11.33 L19.34 10.95 L19.30 10.58 L19.23 10.23 L19.13 9.89 L18.99 9.56 L18.83 9.26 L18.63 8.98 L18.41 8.72 L18.17 8.50 L17.92 8.30 L17.64 8.14 L17.36 8.00 L17.07 7.89 L16.78 7.81 L16.48 7.75 L16.18 7.71 L15.88 7.70 L15.59 7.70 L15.29 7.73 L15.00 7.77 L14.71 7.82 L14.43 7.89 L14.15 7.97 L13.87 8.07 L13.61 8.18 L13.35 8.30 L13.10 8.42 L12.86 8.56 L12.63 8.71 L12.41 8.86 L12.20 9.02 L12.00 9.18 L11.82 9.35 L11.65 9.52 L11.49 9.69 L11.35 9.87 L11.22 10.04 L11.11 10.22 L11.01 10.39 L10.94 10.56 L10.87 10.72 L10.83 10.88 L10.80 11.04 L10.80 11.18 L10.81 11.32 L10.85 11.44 L10.85 11.44 L10.93 11.34 L11.00 11.25 L11.08 11.15 L11.17 11.05 L11.26 10.95 L11.37 10.84 L11.48 10.74 L11.61 10.63 L11.75 10.53 L11.89 10.42 L12.05 10.32 L12.22 10.22 L12.39 10.12 L12.58 10.02 L12.77 9.93 L12.97 9.84 L13.18 9.76 L13.39 9.69 L13.60 9.62 L13.82 9.57 L14.04 9.52 L14.27 9.48 L14.49 9.45 L14.70 9.43 L14.92 9.43 L15.13 9.43 L15.33 9.45 L15.52 9.48 L15.70 9.51 L15.87 9.56 L16.03 9.62 L16.17 9.69 L16.30 9.76 L16.40 9.84 L16.49 9.92 L16.57 10.00 L16.63 10.09 L16.68 10.18 L16.71 10.27 L16.74 10.36 L16.76 10.46 L16.77 10.57 L16.77 10.68 L16.77 10.81 L16.75 10.95 L16.72 11.11 L16.67 11.28 L16.61 11.47 L16.53 11.67 L16.43 11.89 L16.32 12.11 L16.18 12.35 L16.02 12.59 L15.84 12.85 L15.69 13.14 L15.51 13.45 L15.31 13.76 L15.09 14.07 L14.84 14.39 L14.57 14.71 L14.28 15.02 L13.96 15.34 L13.63 15.65 L13.28 15.95 L12.91 16.25 L12.52 16.54 L12.12 16.81 L11.71 17.08 L11.29 17.33 L10.85 17.57 L10.41 17.79 L9.96 17.99 L9.51 18.18 L9.05 18.34 L8.59 18.49 L8.13 18.62 L7.67 18.72 L7.22 18.80 L6.77 18.86 L6.33 18.90 L5.90 18.91 L5.48 18.89 L5.07 18.86 L4.67 18.79 L4.29 18.70 L3.93 18.59 L3.58 18.44 L3.25 18.27 L2.95 18.07 L2.67 17.83Z" fill="url(#g-vortex-logo)"/></symbol><symbol id="s-atom" viewBox="0 0 24 24"><path d="M20.21 5.58 L20.28 5.67 L20.33 5.78 L20.37 5.91 L20.39 6.06 L20.40 6.23 L20.38 6.43 L20.33 6.64 L20.27 6.88 L20.18 7.13 L20.06 7.40 L19.92 7.68 L19.76 7.97 L19.57 8.28 L19.37 8.59 L19.14 8.91 L18.88 9.24 L18.61 9.58 L18.32 9.93 L18.01 10.28 L17.68 10.63 L17.34 10.98 L16.97 11.34 L16.60 11.69 L16.21 12.05 L15.81 12.40 L15.39 12.75 L14.97 13.10 L14.53 13.44 L14.09 13.78 L13.64 14.10 L13.19 14.43 L12.73 14.74 L12.28 15.04 L11.81 15.33 L11.35 15.62 L10.90 15.89 L10.44 16.14 L9.99 16.39 L9.54 16.61 L9.11 16.83 L8.68 17.03 L8.26 17.21 L7.85 17.37 L7.46 17.52 L7.08 17.65 L6.71 17.76 L6.37 17.86 L6.04 17.93 L5.74 17.99 L5.46 18.03 L5.21 18.05 L4.98 18.05 L4.79 18.04 L4.64 18.02 L4.51 17.99 L4.43 17.96 L4.39 17.93 L4.38 17.91 L4.39 17.91 L4.41 17.93 L4.44 17.94 L4.45 17.95 L4.45 17.94 L4.45 17.90 L4.45 17.82 L4.46 17.70 L4.49 17.56 L4.54 17.38 L4.61 17.17 L4.70 16.95 L4.82 16.70 L4.95 16.43 L5.11 16.14 L5.29 15.84 L5.50 15.53 L5.72 15.20 L5.96 14.87 L6.22 14.52 L6.50 14.17 L6.80 13.81 L7.12 13.44 L7.45 13.08 L7.79 12.70 L8.15 12.33 L8.53 11.96 L8.91 11.59 L9.30 11.21 L9.71 10.85 L10.12 10.48 L10.53 10.12 L10.96 9.77 L11.39 9.43 L11.82 9.09 L12.25 8.76 L12.69 8.45 L13.12 8.14 L13.55 7.85 L13.98 7.56 L14.41 7.30 L14.82 7.04 L15.24 6.80 L15.64 6.58 L16.04 6.38 L16.42 6.19 L16.79 6.02 L17.15 5.86 L17.50 5.73 L17.83 5.61 L18.15 5.51 L18.44 5.44 L18.72 5.38 L18.98 5.34 L19.21 5.31 L19.43 5.31 L19.62 5.32 L19.78 5.35 L19.92 5.39 L20.04 5.45 L20.13 5.51 L20.21 5.58Z M20.81 5.12 L20.65 4.94 L20.47 4.79 L20.26 4.66 L20.02 4.56 L19.77 4.49 L19.51 4.43 L19.22 4.41 L18.92 4.40 L18.60 4.41 L18.27 4.45 L17.92 4.50 L17.55 4.57 L17.17 4.67 L16.78 4.78 L16.37 4.90 L15.95 5.05 L15.52 5.21 L15.08 5.39 L14.63 5.59 L14.17 5.80 L13.70 6.03 L13.23 6.28 L12.75 6.53 L12.28 6.80 L11.79 7.09 L11.31 7.38 L10.83 7.69 L10.35 8.01 L9.87 8.34 L9.40 8.67 L8.93 9.02 L8.47 9.37 L8.02 9.73 L7.58 10.09 L7.14 10.46 L6.72 10.83 L6.31 11.21 L5.92 11.58 L5.53 11.96 L5.17 12.34 L4.82 12.71 L4.48 13.09 L4.17 13.46 L3.87 13.83 L3.60 14.20 L3.34 14.56 L3.10 14.92 L2.89 15.27 L2.69 15.62 L2.52 15.97 L2.38 16.31 L2.26 16.66 L2.16 17.00 L2.09 17.34 L2.06 17.68 L2.06 18.03 L2.10 18.38 L2.20 18.73 L2.35 19.06 L2.56 19.37 L2.82 19.64 L3.12 19.85 L3.43 20.02 L3.76 20.13 L4.10 20.20 L4.43 20.23 L4.77 20.24 L5.12 20.21 L5.47 20.16 L5.83 20.09 L6.20 20.00 L6.57 19.89 L6.96 19.75 L7.36 19.60 L7.76 19.43 L8.17 19.24 L8.60 19.04 L9.03 18.82 L9.46 18.58 L9.90 18.33 L10.35 18.06 L10.80 17.78 L11.25 17.48 L11.71 17.17 L12.17 16.85 L12.62 16.52 L13.08 16.18 L13.53 15.82 L13.98 15.46 L14.42 15.10 L14.86 14.72 L15.29 14.34 L15.71 13.96 L16.12 13.57 L16.53 13.18 L16.92 12.79 L17.30 12.40 L17.66 12.01 L18.01 11.62 L18.35 11.23 L18.67 10.84 L18.97 10.46 L19.26 10.09 L19.53 9.72 L19.77 9.36 L20.00 9.01 L20.21 8.66 L20.40 8.33 L20.57 8.00 L20.71 7.69 L20.83 7.38 L20.94 7.09 L21.01 6.81 L21.07 6.53 L21.10 6.27 L21.10 6.02 L21.08 5.77 L21.02 5.54 L20.93 5.32 L20.81 5.12Z" fill="url(#g-atom)" fill-rule="evenodd"/><path d="M19.59 17.93 L19.60 17.90 L19.60 17.89 L19.59 17.89 L19.55 17.90 L19.47 17.92 L19.36 17.93 L19.21 17.94 L19.02 17.94 L18.81 17.92 L18.56 17.88 L18.29 17.83 L18.00 17.77 L17.69 17.68 L17.35 17.58 L17.00 17.46 L16.63 17.32 L16.24 17.17 L15.84 16.99 L15.43 16.81 L15.01 16.60 L14.58 16.39 L14.14 16.16 L13.70 15.91 L13.25 15.65 L12.80 15.38 L12.35 15.10 L11.89 14.81 L11.44 14.51 L10.98 14.19 L10.53 13.88 L10.09 13.55 L9.65 13.22 L9.22 12.88 L8.80 12.54 L8.39 12.19 L7.98 11.85 L7.59 11.50 L7.22 11.15 L6.85 10.80 L6.51 10.46 L6.18 10.12 L5.86 9.78 L5.57 9.44 L5.29 9.12 L5.03 8.80 L4.80 8.48 L4.58 8.18 L4.39 7.89 L4.22 7.61 L4.07 7.34 L3.95 7.08 L3.85 6.84 L3.77 6.62 L3.71 6.41 L3.68 6.23 L3.67 6.06 L3.67 5.91 L3.70 5.79 L3.73 5.68 L3.79 5.58 L3.86 5.50 L3.95 5.42 L4.06 5.35 L4.20 5.29 L4.37 5.25 L4.57 5.22 L4.79 5.21 L5.03 5.22 L5.30 5.25 L5.58 5.29 L5.89 5.36 L6.21 5.45 L6.55 5.55 L6.91 5.68 L7.28 5.82 L7.66 5.99 L8.06 6.17 L8.46 6.37 L8.87 6.59 L9.29 6.82 L9.72 7.07 L10.15 7.33 L10.59 7.61 L11.03 7.91 L11.47 8.21 L11.91 8.53 L12.35 8.86 L12.78 9.19 L13.22 9.54 L13.64 9.90 L14.07 10.26 L14.48 10.62 L14.88 11.00 L15.28 11.37 L15.66 11.75 L16.04 12.13 L16.40 12.51 L16.74 12.89 L17.07 13.27 L17.38 13.64 L17.68 14.01 L17.96 14.37 L18.22 14.73 L18.45 15.07 L18.67 15.41 L18.87 15.74 L19.04 16.05 L19.20 16.34 L19.32 16.62 L19.43 16.89 L19.51 17.13 L19.57 17.34 L19.61 17.53 L19.62 17.69 L19.63 17.81 L19.61 17.90 L19.60 17.95 L19.58 17.96 L19.58 17.95 L19.59 17.93Z M21.44 19.37 L21.63 19.06 L21.77 18.72 L21.85 18.37 L21.88 18.03 L21.87 17.69 L21.82 17.35 L21.74 17.02 L21.63 16.69 L21.50 16.36 L21.34 16.03 L21.16 15.70 L20.96 15.36 L20.74 15.01 L20.50 14.67 L20.24 14.32 L19.95 13.96 L19.65 13.60 L19.33 13.24 L19.00 12.87 L18.65 12.50 L18.28 12.14 L17.89 11.77 L17.50 11.40 L17.09 11.03 L16.67 10.67 L16.23 10.30 L15.79 9.95 L15.34 9.59 L14.88 9.24 L14.42 8.90 L13.95 8.57 L13.48 8.24 L13.00 7.93 L12.53 7.62 L12.05 7.32 L11.58 7.04 L11.10 6.77 L10.64 6.51 L10.17 6.26 L9.72 6.03 L9.26 5.81 L8.82 5.61 L8.39 5.42 L7.97 5.25 L7.56 5.10 L7.16 4.96 L6.78 4.84 L6.41 4.74 L6.05 4.66 L5.71 4.59 L5.38 4.54 L5.07 4.52 L4.78 4.51 L4.50 4.52 L4.24 4.56 L3.99 4.62 L3.76 4.70 L3.55 4.81 L3.36 4.95 L3.19 5.12 L3.06 5.31 L2.95 5.53 L2.88 5.77 L2.84 6.01 L2.83 6.27 L2.84 6.55 L2.88 6.83 L2.95 7.12 L3.04 7.43 L3.16 7.75 L3.29 8.07 L3.45 8.41 L3.63 8.76 L3.83 9.11 L4.06 9.48 L4.30 9.85 L4.56 10.23 L4.85 10.61 L5.15 11.00 L5.46 11.40 L5.80 11.79 L6.15 12.19 L6.51 12.59 L6.89 12.99 L7.28 13.39 L7.69 13.78 L8.10 14.18 L8.53 14.57 L8.96 14.95 L9.40 15.33 L9.85 15.70 L10.30 16.06 L10.76 16.41 L11.22 16.75 L11.68 17.08 L12.14 17.40 L12.61 17.71 L13.07 18.00 L13.52 18.28 L13.98 18.55 L14.43 18.80 L14.87 19.03 L15.31 19.25 L15.74 19.44 L16.17 19.62 L16.58 19.78 L16.98 19.93 L17.38 20.05 L17.77 20.15 L18.14 20.23 L18.51 20.29 L18.87 20.33 L19.23 20.34 L19.58 20.32 L19.92 20.27 L20.26 20.19 L20.58 20.06 L20.90 19.88 L21.19 19.65 L21.44 19.37Z" fill="url(#g-atom)" fill-rule="evenodd"/><circle cx="5.6" cy="13.6" r="1.8" fill="url(#g-atom)"/></symbol><symbol id="s-comet" viewBox="0 0 24 24"><defs><clipPath id="planet-c"><rect x="-4" y="12" width="32" height="14"/></clipPath><mask id="planet-m" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><g transform="rotate(-22 12 12)"><path fill="#000" fill-rule="evenodd" d="M-0.40000000000000036 12a12.4 4.6 0 1 0 24.8 0a12.4 4.6 0 1 0 -24.8 0ZM2.5 11.5a9.5 1.9 0 1 0 19.0 0a9.5 1.9 0 1 0 -19.0 0Z" clip-path="url(#planet-c)"/></g></mask></defs><g transform="rotate(-22 12 12)" fill="url(#g-comet)"><path fill-rule="evenodd" d="M0.40000000000000036 12a11.6 3.8 0 1 0 23.2 0a11.6 3.8 0 1 0 -23.2 0ZM1.9000000000000004 11.5a10.1 2.5 0 1 0 20.2 0a10.1 2.5 0 1 0 -20.2 0Z"/></g><circle cx="12" cy="12" r="6.9" fill="url(#g-comet)" mask="url(#planet-m)"/><g transform="rotate(-22 12 12)" fill="url(#g-comet)"><g clip-path="url(#planet-c)"><path fill-rule="evenodd" d="M0.40000000000000036 12a11.6 3.8 0 1 0 23.2 0a11.6 3.8 0 1 0 -23.2 0ZM1.9000000000000004 11.5a10.1 2.5 0 1 0 20.2 0a10.1 2.5 0 1 0 -20.2 0Z"/></g></g></symbol><radialGradient id="g-moon" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#FFF8E4"/><stop offset=".6" stop-color="#F6D592"/><stop offset="1" stop-color="#E9A95C"/></radialGradient><symbol id="s-moon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="url(#g-moon)"/><circle cx="8.6" cy="9.2" r="2.1" fill="#B8742F" opacity=".22"/><circle cx="14.8" cy="14.6" r="1.6" fill="#B8742F" opacity=".2"/><circle cx="15.2" cy="7.8" r="1" fill="#B8742F" opacity=".2"/></symbol><symbol id="s-crescent" viewBox="0 0 24 24"><path d="M10.40 2.85A9.8 9.8 0 1 0 21.00 14.57A7.9 7.9 0 0 1 10.40 2.85Z" fill="url(#g-crescent)"/></symbol></defs></svg>
 <main>
   <div class="top">
-    <div class="logo"><span class="wordmark"><span class="byline">WayMade</span><h1 aria-label="Nova"><span aria-hidden="true">n<svg class="nova-o" viewBox="0 0 24 24"><defs><filter id="vwhite"><feFlood flood-color="#fff"/><feComposite in2="SourceAlpha" operator="in"/></filter><mask id="vmask" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><use href="#s-vortex-logo" filter="url(#vwhite)"/></mask><radialGradient id="vsheenG"><stop offset="0" stop-color="#FFF4E8" stop-opacity=".35"/><stop offset=".55" stop-color="#FFF4E8" stop-opacity="0"/><stop offset=".78" stop-color="#FFF4E8" stop-opacity=".9"/><stop offset="1" stop-color="#FFF4E8" stop-opacity="0"/></radialGradient></defs><use href="#s-vortex-logo"/><g mask="url(#vmask)"><circle class="vsh" cx="12" cy="12" r="12" fill="url(#vsheenG)"/></g></svg>va</span></h1></span></div>
+    <div class="logo"><span class="wordmark"><span class="byline">WayMade</span><h1 aria-label="Nova"><span aria-hidden="true">n<svg class="nova-o" viewBox="0 0 24 24"><defs><filter id="vwhite"><feFlood flood-color="#fff"/><feComposite in2="SourceAlpha" operator="in"/></filter><mask id="vmask" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><use href="#s-vortex-logo" filter="url(#vwhite)"/></mask><radialGradient id="vsheenG"><stop offset="0" stop-color="#FFF4E8" stop-opacity=".35"/><stop offset=".55" stop-color="#FFF4E8" stop-opacity="0"/><stop offset=".78" stop-color="#FFF4E8" stop-opacity=".9"/><stop offset="1" stop-color="#FFF4E8" stop-opacity="0"/></radialGradient></defs><use href="#s-vortex-logo"/><g mask="url(#vmask)"><circle class="vsh" cx="12" cy="12" r="12" fill="url(#vsheenG)"/></g></svg>va</span></h1></span></div><button type="button" class="lbChip" id="lbChip"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M9 21V9h6v12"/><path d="M3 21v-7h6"/><path d="M15 21v-4h6v4"/></svg><span>Leaderboard</span></button>
       </div>
   <div class="sub"><span id="tierLbl">Level 1</span><span class="lives" id="lives" role="img" aria-label="Tries left"></span></div>
   <div class="board" id="board" role="grid" aria-label="Puzzle board"></div>
@@ -319,7 +363,7 @@ h1>span{color:transparent!important;-webkit-text-fill-color:transparent;
 
 <!-- star map: galaxy mode -->
 <div class="map" id="map" role="dialog" aria-modal="true" aria-labelledby="mapTitle" hidden>
-  <div class="mapTop"><div><h2 id="mapTitle">Star map</h2><span class="mtot" id="mapTot"></span></div><button class="icon mapX" id="mapClose" aria-label="Back to the puzzle">✕</button></div>
+  <div class="mapTop"><div><h2 id="mapTitle">Star map</h2><span class="mtot" id="mapTot"></span></div><div class="mapBtns"><button class="icon mapX" id="lbMapBtn" aria-label="Leaderboard"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M9 21V9h6v12"/><path d="M3 21v-7h6"/><path d="M15 21v-4h6v4"/><path d="M2 21h20"/></svg></button><button class="icon mapX" id="mapClose" aria-label="Back to the puzzle">✕</button></div></div>
   <div class="mapBody" id="mapBody"></div>
 </div>
 
@@ -361,7 +405,20 @@ h1>span{color:transparent!important;-webkit-text-fill-color:transparent;
       <button class="btn ghost" id="resumeBtn">Back to game</button>
       <button class="btn" id="newBtn">Play</button>
     </div>
+    <h3>You on the leaderboard</h3>
+    <div id="lbYou"></div>
     <p class="legal">© 2026 WayMade</p>
+  </div>
+</div>
+
+<!-- leaderboard -->
+<div class="overlay full" id="lb" role="dialog" aria-modal="true" aria-labelledby="lbTitle" hidden>
+  <div class="sheet">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><h2 id="lbTitle" style="margin:0">Leaderboard</h2><button class="icon" id="lbClose" aria-label="Close the leaderboard">✕</button></div>
+    <div class="lbTabs" id="lbTabs" role="group" aria-label="Which leaderboard"><button type="button" data-p="week" aria-pressed="true">This week</button><button type="button" data-p="all" aria-pressed="false">All time</button></div>
+    <div id="lbList" aria-live="polite"></div>
+    <p id="lbMe"></p>
+    <p class="lbTip" style="text-align:center">Points for every board you solve. The week starts on Monday. Tap a name to learn what it’s named after.</p>
   </div>
 </div>
 
@@ -378,6 +435,7 @@ h1>span{color:transparent!important;-webkit-text-fill-color:transparent;
   <div class="sheet"><div class="grab"></div>
     <h2 id="winTitle">Solved!</h2>
     <p id="winMsg"></p>
+    <p id="wRank" hidden></p>
     <div class="pts" id="wPts"></div>
     <div class="winstats"><div><b id="wTime">0:00</b><span>Time</span></div><div><b id="wHints">0</b><span>Hints</span></div><div><b id="wBest">0:00</b><span>Best</span></div></div>
     <div class="prog" id="prog"></div>
@@ -530,7 +588,7 @@ const HOLD_MS=450;
 const fmt=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
 const savePrefs=()=>store(KEY+'-prefs',prefs),saveGame=()=>store(KEY+'-game',S);
 const board=$('#board');let cells=[];
-const anyOpen=()=>!$('#intro').hidden||!$('#start').hidden||!$('#win').hidden||!$('#lose').hidden||!$('#map').hidden||!$('#trick').hidden||!$('#hintAsk').hidden;
+const anyOpen=()=>!$('#intro').hidden||!$('#start').hidden||!$('#win').hidden||!$('#lose').hidden||!$('#map').hidden||!$('#trick').hidden||!$('#hintAsk').hidden||!$('#lb').hidden;
 function toast(msg,ms=2200){const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),ms)}
 
 function buildBoard(){
@@ -667,7 +725,7 @@ function win(){
   const up=nextBand(t),offer=fresh&&up&&b>=CROSS&&(b-CROSS)%100===0&&t===tier();S.offer=offer?up.id:null;saveGame();
   cells.forEach((c,i)=>{const v=c.querySelector('.v');if(v)v.style.animationDelay=(Math.floor(i/n)+i%n)*60+'ms';c.classList.add('bloom')});
   setTimeout(()=>{cells.forEach(c=>c.classList.remove('bloom'));
-    const tot=points();
+    const tot=points();if(fresh)lbWin();else{const r=$('#wRank');if(r)r.hidden=true}
     $('#wPts').innerHTML=fresh?`<svg aria-hidden="true"><use href="#s-moon"/></svg><b>+${K.pts}</b><span>${K.pts===1?'point':'points'}</span><span class="tot"><b>${tot}</b>total</span>`
       :`<svg aria-hidden="true" class="dim"><use href="#s-moon"/></svg><span>Already solved, no new points</span><span class="tot"><b>${tot}</b>total</span>`;
     $('#wTime').textContent=fmt(S.time);$('#wHints').textContent=S.hints;$('#wBest').textContent=fmt(prefs.best[bk]);$('#prog').hidden=true;
@@ -715,7 +773,7 @@ function rulesViz(){
 }
 const openIntro=()=>{opts();rulesViz();$('#intro').hidden=false};
 const closeIntro=()=>{$('#intro').hidden=true;prefs.seen=true;savePrefs();maybeTrick()};
-function openStart(){$('#win').hidden=true;$('#intro').hidden=true;$('#lose').hidden=true;opts();$('#start').hidden=false}
+function openStart(){lbYou();$('#win').hidden=true;$('#intro').hidden=true;$('#lose').hidden=true;opts();$('#start').hidden=false}
 function closeStart(){$('#start').hidden=true}
 $('#tierOpts').addEventListener('click',e=>{if(e.target.closest('.tierMore')){e.stopPropagation();tiersOpen=!tiersOpen;opts()}});
 $('#start').addEventListener('click',e=>{
@@ -891,6 +949,144 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&S)saveGame
 applySym();
 if(S){buildBoard();render();if(S.done&&!S.lost){if(prefs.mode==='galaxy')openMap();else playOn()}else if(S.lost)$('#lose').hidden=false}
 else playOn(); // brand new players start at board 1 of their tier
+/* ---- players, save codes and the leaderboard (talks to worker/ on Cloudflare) ---- */
+const LB_WORDS=['Bright','Brave','Calm','Clever','Cosmic','Curious','Dancing','Daring','Dreamy','Eager','Fearless','Friendly','Gentle','Glowing','Happy','Humble','Jolly','Kind','Lucky','Lunar','Mighty','Nimble','Noble','Orbiting','Patient','Playful','Quick','Quiet','Radiant','Shining','Silver','Sleepy','Smiling','Solar','Sparkly','Speedy','Spinning','Starry','Steady','Swift','Twirling','Wandering','Wise','Zippy'];
+// short names for PLACES, in the same order (null = not used). Must match worker/names.js
+const LB_PLACES=['Moon','Mars','Phobos','Asteroid','Ceres','Jupiter','Europa','Saturn','Titan',null,'Neptune','Pluto','Kuiper','Oort','Proxima','Sirius','Matariki','Betelgeuse','Orion','Ring','Crab','Eagle','Omega',null,'Magellan',null,'Andromeda','Triangulum','Centaurus','Bode','Pinwheel','Sombrero','Whirlpool','Virgo',null,'Quintet','Coma','Hoag','Quasar','Dawn'];
+const LB_KEY=KEY+'-player';
+const lbCnt=p=>p&&p.tp?Object.values(p.tp).reduce((a,x)=>a+((x&&x.cleared||'').split('1').length-1),0):-1;
+const me=Object.assign({code:null,gen:null,own:null,board:true,rank:null,weekRank:null},load(LB_KEY)||{});
+const saveMe=()=>store(LB_KEY,me);
+const rnd=n=>Math.floor(Math.random()*n);
+const lbGen=()=>{const ps=LB_PLACES.map((w,i)=>w?i:-1).filter(i=>i>=0);return[rnd(LB_WORDS.length),ps[rnd(ps.length)],1+rnd(99)]};
+const genTxt=g=>g&&LB_WORDS[g[0]]&&LB_PLACES[g[1]]?`${LB_WORDS[g[0]]} ${LB_PLACES[g[1]]} ${g[2]}`:'';
+const myName=()=>me.own||genTxt(me.gen);
+if(!me.gen){me.gen=lbGen();saveMe()}
+const factFor=g=>{const p=g&&PLACES[g[1]];return p&&p.name?{place:p.name,what:p.kind,fact:p.fact}:null};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// talking to the server. Quietly does nothing when offline or on an address without the server.
+async function api(path,body,opts={}){
+  const h={'content-type':'application/json'};if(me.code)h['x-nova-code']=me.code;
+  const r=await fetch('/api/'+path,{method:body?'POST':'GET',headers:h,body:body?JSON.stringify(body):undefined,cache:'no-store'});
+  const type=r.headers.get('content-type')||'';
+  if(!type.includes('json'))throw Object.assign(new Error('none'),{none:true});
+  const d=await r.json();if(!r.ok)throw Object.assign(new Error(d.error||'error'),{status:r.status,why:d.error});
+  return d}
+const nameBody=()=>me.own?{own:me.own}:{gen:me.gen};
+const saveBody=()=>({p:load(KEY+'-prefs'),g:load(KEY+'-game')});
+function took(d){
+  if(d.code)me.code=d.code;
+  if(d.own)me.own=d.name;else{me.own=null;if(d.gen)me.gen=d.gen}
+  me.board=d.board;me.rank=d.rank;me.weekRank=d.weekRank;saveMe();lbChip();return d}
+// the chip beside the logo: "Leaderboard" until you have a place, then your rank
+function lbChip(){const c=$('#lbChip');if(!c)return;
+  const t=me.board&&me.weekRank?`#${me.weekRank} this week`:me.board&&me.rank?`#${me.rank} all time`:'Leaderboard';
+  c.querySelector('span').textContent=t;c.setAttribute('aria-label',t==='Leaderboard'?'Open the leaderboard':`Leaderboard: you are ${t}`)}
+let syncing=null;
+function lbSync(){
+  if(syncing)return syncing;
+  const body={...nameBody(),board:me.board,points:points(),save:saveBody()};
+  syncing=(me.code?api('sync',body).catch(e=>{if(e.status===404){me.code=null;return api('join',body)}throw e}):api('join',body))
+    .then(took).finally(()=>{syncing=null});
+  return syncing}
+addEventListener('online',()=>{if(me.code)lbSync().catch(()=>{})});
+
+// after a win: back up, and show where they are on the board
+function lbWin(){
+  const el=$('#wRank');if(!el)return;el.hidden=true;
+  if(!me.board){lbSync().catch(()=>{});return}
+  lbSync().then(d=>{
+    if(!d.weekRank&&!d.rank)return;
+    el.innerHTML=`<button type="button" class="lbLink">${d.weekRank?`You are <b>#${d.weekRank}</b> this week`:`You are <b>#${d.rank}</b> of all time`} <span aria-hidden="true">›</span></button>`;
+    el.hidden=false;el.querySelector('button').onclick=()=>openLB(d.weekRank?'week':'all')}).catch(()=>{})}
+
+// ---- the leaderboard sheet ----
+let lbPeriod='week',lbWas=[];
+function openLB(period){
+  if(period)lbPeriod=period;
+  // hide what's open, and bring it back on close
+  lbWas=['#win','#lose','#start','#intro','#trick','#map','#hintAsk'].filter(s=>{const e=$(s);return e&&!e.hidden});
+  lbWas.forEach(s=>{$(s).hidden=true});
+  $('#lb').hidden=false;drawLB()}
+function closeLB(){$('#lb').hidden=true;lbWas.forEach(s=>{$(s).hidden=false});if(lbWas.includes('#start'))lbYou();lbWas=[]}
+async function drawLB(){
+  const list=$('#lbList'),foot=$('#lbMe');
+  document.querySelectorAll('#lbTabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===lbPeriod));
+  list.innerHTML='<p class="lbNote">Loading…</p>';foot.innerHTML='';
+  if(!navigator.onLine){list.innerHTML='<p class="lbNote">The leaderboard needs the internet. Your points are safe on this device and will be added next time you are online.</p>';return}
+  try{
+    if(me.board)await lbSync().catch(()=>{});
+    const d=await api('board?period='+lbPeriod);
+    if(!d.rows.length)list.innerHTML=`<p class="lbNote">${lbPeriod==='week'?'Nobody has scored yet this week. Solve a board to be first!':'No scores yet.'}</p>`;
+    else list.innerHTML=d.rows.map(r=>`<li class="${r.me?'me':''}"><span class="rk">${r.rank}</span><button type="button" class="nm" ${r.gen?`data-g="${r.gen.join(',')}"`:''}>${esc(r.name)}${r.me?' <i>(you)</i>':''}</button><b>${r.points}</b></li>`).join('');
+    if(d.rows.length)list.innerHTML=`<ol>${list.innerHTML}</ol>`;
+    list.querySelectorAll('button[data-g]').forEach(b=>b.onclick=()=>{
+      const open=b.parentNode.nextElementSibling;if(open&&open.classList.contains('lbFact')){open.remove();return}
+      list.querySelectorAll('.lbFact').forEach(x=>x.remove());
+      const f=factFor(b.dataset.g.split(',').map(Number));if(!f)return;
+      b.parentNode.insertAdjacentHTML('afterend',`<li class="lbFact">Named after <b>${esc(f.place)}</b> (${esc(f.what[0].toLowerCase()+f.what.slice(1))}). ${esc(f.fact)}</li>`)});
+    if(!me.board)foot.innerHTML='You are not on the leaderboard. You can change that in Settings.';
+    else if(d.me&&d.me.rank&&!d.rows.some(r=>r.me))foot.innerHTML=`You: <b>#${d.me.rank}</b> with ${d.me.points} points`;
+    else if(d.me&&!d.me.rank)foot.innerHTML=lbPeriod==='week'?'Solve a board this week to get on this list.':'Solve a board to get on this list.';
+  }catch(e){
+    list.innerHTML=`<p class="lbNote">${e.none?'The leaderboard isn’t on this web address yet.':'The leaderboard can’t be reached right now. Try again soon.'}</p>`}}
+
+// ---- "You" in Settings: name, fact, save code ----
+function lbYou(){
+  const box=$('#lbYou');if(!box)return;
+  const f=!me.own&&factFor(me.gen);
+  box.innerHTML=`
+    <div class="lbName"><b>${esc(myName())}</b>${f?`<p>Named after <b>${esc(f.place)}</b> (${esc(f.what[0].toLowerCase()+f.what.slice(1))}). ${esc(f.fact)}</p>`:''}</div>
+    <div class="lbRow"><button type="button" class="lbSmall" id="lbNew">New space name</button><button type="button" class="lbSmall" id="lbType">Type my own</button></div>
+    <form class="lbForm" id="lbOwnF" hidden><input id="lbOwn" maxlength="18" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Your name for the board" aria-label="Your name for the board"><button class="lbSmall">Save</button></form>
+    <p class="lbTip">Please don’t use your real full name.</p>
+    <label class="lbToggle"><input type="checkbox" id="lbOn" ${me.board?'checked':''}> Show me on the leaderboard</label>
+    <h3>Your save code</h3>
+    ${me.code?`<p class="lbCode"><code id="lbCodeTxt">${esc(me.code)}</code><button type="button" class="lbSmall" id="lbCopy">Copy</button></p>
+      <p class="lbTip">Write this down or take a screenshot. Type it on any device to bring back your name and progress. Keep it to yourself, like a password.</p>`
+     :`<p class="lbTip">You get a save code after your first solved board when you are online. It brings back your progress on any device.</p>`}
+    <div class="lbRow"><button type="button" class="lbSmall" id="lbUse">Use a save code</button><button type="button" class="lbSmall" id="lbSee">Leaderboard</button></div>
+    <form class="lbForm" id="lbUseF" hidden><input id="lbCodeIn" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ORION-LUNA-7K3P" aria-label="Save code"><button class="lbSmall">Bring back</button></form>
+    ${me.code?'<button type="button" class="lbDel" id="lbDel">Delete my leaderboard info</button>':''}
+    <p class="lbTip" id="lbMsg" role="status"></p>`;
+  const msg=t=>{$('#lbMsg').textContent=t};
+  $('#lbNew').onclick=()=>{me.gen=lbGen();me.own=null;saveMe();lbYou();if(me.code)lbSync().catch(()=>{})};
+  $('#lbType').onclick=()=>{$('#lbOwnF').hidden=false;$('#lbOwn').value=me.own||'';$('#lbOwn').focus()};
+  $('#lbOwnF').onsubmit=async e=>{e.preventDefault();const v=$('#lbOwn').value.trim();if(!v)return;
+    try{const d=await api(me.code?'sync':'join',{own:v,board:me.board,points:points(),save:saveBody()});
+      if(d.nameError){msg(d.nameError);return}took(d);lbYou();msg('Name saved.')}
+    catch(e){msg(e.status===422?e.why:'You need to be online to choose your own name.')}};
+  $('#lbOn').onchange=e=>{me.board=e.target.checked;saveMe();if(me.code)lbSync().catch(()=>{})};
+  if($('#lbCopy'))$('#lbCopy').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(me.code).then(()=>msg('Copied.'),()=>{})};
+  $('#lbSee').onclick=()=>openLB();
+  $('#lbUse').onclick=()=>{$('#lbUseF').hidden=false;$('#lbCodeIn').focus()};
+  $('#lbUseF').onsubmit=async e=>{e.preventDefault();const code=$('#lbCodeIn').value.trim();if(!code)return;
+    try{const d=await api('restore',{code});
+      const here=lbCnt(load(KEY+'-prefs')),there=d.save&&d.save.p?lbCnt(d.save.p):0;
+      me.code=d.code;took(d);
+      if(there>=here&&d.save&&d.save.p){store(KEY+'-prefs',d.save.p);if(d.save.g)store(KEY+'-game',d.save.g);location.reload();return}
+      lbSync().catch(()=>{});lbYou();msg('Welcome back! This device already had more boards done, so we kept them.')}
+    catch(e){msg(e.why||'You need to be online to use a save code.')}};
+  if($('#lbDel'))$('#lbDel').onclick=async()=>{
+    if($('#lbDel').dataset.sure!=='1'){$('#lbDel').dataset.sure='1';$('#lbDel').textContent='Tap again to delete. Your progress on this device stays.';return}
+    try{await api('leave',{});me.code=null;me.own=null;me.board=false;me.rank=me.weekRank=null;saveMe();lbYou();msg('Deleted. You are off the leaderboard.')}
+    catch(e){msg('You need to be online to delete it.')}};
+}
+$('#lbClose').addEventListener('click',closeLB);
+$('#lb').addEventListener('click',e=>{if(e.target.id==='lb')closeLB()});
+$('#lbTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){lbPeriod=b.dataset.p;drawLB()}});
+$('#lbMapBtn').addEventListener('click',()=>openLB());
+$('#lbChip').addEventListener('click',()=>{me.lbNew=1;saveMe();$('#lbChip').classList.remove('new');openLB()});
+lbChip();
+if(me.code&&navigator.onLine)setTimeout(()=>lbSync().catch(()=>{}),1500);
+// tell players who already play that the leaderboard is new (brand-new players see the chip anyway)
+if(!me.lbNew){$('#lbChip').classList.add('new');
+  // waits until nothing else is open, so the news isn't missed behind a card
+  const tell=(n)=>{if(me.lbNew||n>40)return;if(anyOpen()||!$('#lb').hidden||$('#toast').classList.contains('on')){setTimeout(()=>tell(n+1),3000);return}
+    me.lbNew=1;saveMe();toast('New: a leaderboard! Tap it at the top',3600)};
+  if(prefs.seen)setTimeout(()=>tell(0),prefs.mapSeen?700:4300)}
+
 if(!prefs.seen)openIntro();
 else if(!prefs.mapSeen)setTimeout(()=>{if($('#map').hidden&&!prefs.mapSeen)toast('New: 10,000 boards. Tap Map for the star map',3400)},600);
 }

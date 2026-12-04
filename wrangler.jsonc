@@ -1,10 +1,21 @@
 // Cloudflare hosting for WayMade | Nova. The game is plain files, so there is nothing to build.
+// The small server in worker/ only answers /api/* (leaderboard and save codes) and /admin (checking typed names).
 {
   "name": "waymade-nova",
   "compatibility_date": "2026-11-01",
   // empty on purpose: lets Cloudflare build a preview copy of each pull request
   "previews": {},
+  "main": "worker/index.js",
   "assets": {
-    "directory": "./"
-  }
+    "directory": "./",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/admin"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "nova-players",
+      "migrations_dir": "migrations"
+    }
+  ]
 }
